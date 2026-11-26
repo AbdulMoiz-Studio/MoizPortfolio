@@ -243,6 +243,8 @@ function navigateToSection(sectionId) {
     'process-page': 'Process Steps',
     'platforms-page': 'Platforms & Expertise',
     'contact-page': 'Contact Info & Socials',
+    'header-page': 'Header Editor',
+    'footer-page': 'Footer Editor',
     'inbox-page': 'Inquiries Inbox',
     'media-page': 'Media Library',
     'themes-page': 'Colors & Themes',
@@ -273,6 +275,8 @@ function populateAllSections() {
   populateProcessSteps();
   populatePlatforms();
   populateContactInfo();
+  populateHeader();
+  populateFooter();
   populateInbox();
   populateMediaLibrary();
   populateThemes();
@@ -419,6 +423,15 @@ function populateWorkPage() {
     html += `
       <div class="repeater-item">
         <button type="button" class="repeater-remove-btn" onclick="removeTrustedPartner(${idx})" title="Remove"><i class="ph-bold ph-trash"></i></button>
+        <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 14px;">
+          <div style="width: 120px; height: 46px; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <img id="tpPreview_${idx}" src="${partner.src}" alt="${escapeHtml(partner.alt || partner.name)}" style="max-height: 32px; max-width: 100px; object-fit: contain;" />
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #18181b;">${escapeHtml(partner.name || 'Brand Logo')}</div>
+            <div style="font-size: 12px; color: #71717a;">Shown in the Trusted Businesses strip on /work</div>
+          </div>
+        </div>
         <div class="form-row">
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label">Client / Partner Name</label>
@@ -426,7 +439,13 @@ function populateWorkPage() {
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label">Logo Image URL</label>
-            <input type="text" class="form-control" id="tpSrc_${idx}" value="${escapeHtml(partner.src)}" />
+            <div style="display: flex; gap: 8px;">
+              <input type="text" class="form-control" id="tpSrc_${idx}" value="${escapeHtml(partner.src)}" oninput="updateTpPreview(${idx})" />
+              <input type="file" id="tpFile_${idx}" accept="image/*" style="display: none;" onchange="uploadTrustedPartnerLogo(${idx})" />
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('tpFile_${idx}').click()" style="white-space: nowrap; padding: 7px 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; border-radius: 6px;">
+                <i class="ph-bold ph-upload-simple"></i> Upload Logo
+              </button>
+            </div>
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label">Alt Text</label>
@@ -438,6 +457,47 @@ function populateWorkPage() {
   });
   container.innerHTML = html;
 }
+
+window.updateTpPreview = function(idx) {
+  const input = document.getElementById(`tpSrc_${idx}`);
+  const img = document.getElementById(`tpPreview_${idx}`);
+  if (input && img) img.src = input.value;
+};
+
+window.uploadTrustedPartnerLogo = async function(idx) {
+  const fileInput = document.getElementById(`tpFile_${idx}`);
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  const formData = new FormData();
+  formData.append('files', file);
+  formData.append('slot', 'Trusted Business Logo');
+
+  setSaveStatus('saving', 'Uploading logo...');
+  try {
+    const res = await fetch('/api/admin/media/upload', {
+      method: 'POST',
+      headers: { 'x-csrf-token': CSRF_TOKEN },
+      body: formData
+    });
+    if (!res.ok) throw new Error('Upload failed');
+    const data = await res.json();
+    if (data.media && data.media.length > 0) {
+      const uploadedUrl = data.media[0].url;
+      const input = document.getElementById(`tpSrc_${idx}`);
+      if (input) input.value = uploadedUrl;
+      const img = document.getElementById(`tpPreview_${idx}`);
+      if (img) img.src = uploadedUrl;
+      if (CMS_DATA.workPage && CMS_DATA.workPage.trustedPartners && CMS_DATA.workPage.trustedPartners[idx]) {
+        CMS_DATA.workPage.trustedPartners[idx].src = uploadedUrl;
+      }
+      showToast('Logo uploaded! Click "Save Changes" to publish.', 'success');
+      setSaveStatus('saved', 'Logo uploaded');
+    }
+  } catch (err) {
+    showToast(err.message || 'Upload failed', 'error');
+    setSaveStatus('saved', 'Upload failed');
+  }
+};
 
 function addTrustedPartnerRow() {
   if (!CMS_DATA.workPage.trustedPartners) CMS_DATA.workPage.trustedPartners = [];
@@ -624,25 +684,47 @@ function saveProcessSteps() {
   saveFullContent(CMS_DATA, 'Process steps saved successfully');
 }
 
-// 4.9 Platforms & Expertise
+// 4.9 Platforms & Expertise (Full CRUD)
 function populatePlatforms() {
   const container = document.getElementById('platformsListContainer');
-  const platforms = CMS_DATA.platforms || [];
+  if (!CMS_DATA.platforms) CMS_DATA.platforms = [];
+  const platforms = CMS_DATA.platforms;
 
-  let html = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">';
+  if (platforms.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 40px; color: #71717a; background: #fafafa; border: 1px dashed #e4e4e7; border-radius: 8px;">
+        <i class="ph-bold ph-stack" style="font-size: 32px; color: #a1a1aa; margin-bottom: 8px; display: inline-block;"></i>
+        <div style="font-size: 15px; font-weight: 600; color: #18181b; margin-bottom: 4px;">No Platforms Added Yet</div>
+        <p style="font-size: 13px; color: #71717a; margin-bottom: 16px;">Click "Add Platform" to add your first platform logo.</p>
+        <button type="button" class="btn btn-primary" onclick="addPlatformRow()"><i class="ph-bold ph-plus"></i> Add Platform</button>
+      </div>
+    `;
+    return;
+  }
+
+  let html = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">';
   platforms.forEach((p, idx) => {
     html += `
-      <div class="repeater-item" style="margin-bottom: 0; text-align: center;">
-        <div style="height: 60px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
-          <img src="${p.src}" alt="${escapeHtml(p.alt)}" style="max-height: 48px; max-width: 120px;" />
+      <div class="repeater-item" style="margin-bottom: 0; position: relative;">
+        <button type="button" class="repeater-remove-btn" onclick="removePlatform(${idx})" title="Delete Platform" style="position: absolute; top: 12px; right: 12px; z-index: 5;">
+          <i class="ph-bold ph-trash"></i>
+        </button>
+        <div style="height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; background: #fafafa; border-radius: 8px; border: 1px solid #e4e4e7; padding: 6px;">
+          <img id="platPreview_${idx}" src="${p.src || '/assets/images/thumbs/wix-studio.png'}" alt="${escapeHtml(p.alt || p.name)}" style="max-height: 48px; max-width: 140px; object-fit: contain;" onerror="this.src='/assets/images/thumbs/wix-studio.png'" />
         </div>
         <div class="form-group">
           <label class="form-label">Platform Name</label>
-          <input type="text" class="form-control" id="platName_${idx}" value="${escapeHtml(p.name)}" />
+          <input type="text" class="form-control" id="platName_${idx}" value="${escapeHtml(p.name || '')}" placeholder="e.g. Wix Studio" />
         </div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label">Logo Path</label>
-          <input type="text" class="form-control" id="platSrc_${idx}" value="${escapeHtml(p.src)}" />
+          <label class="form-label">Logo Path / URL</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" class="form-control" id="platSrc_${idx}" value="${escapeHtml(p.src || '')}" oninput="updatePlatPreview(${idx})" placeholder="/assets/images/thumbs/..." />
+            <input type="file" id="platFile_${idx}" accept="image/*" style="display: none;" onchange="uploadPlatformLogo(${idx})" />
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('platFile_${idx}').click()" style="white-space: nowrap; padding: 6px 12px; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; border-radius: 6px;" title="Upload Logo Image">
+              <i class="ph-bold ph-upload-simple"></i> Upload
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -651,12 +733,80 @@ function populatePlatforms() {
   container.innerHTML = html;
 }
 
+function addPlatformRow() {
+  if (!CMS_DATA.platforms) CMS_DATA.platforms = [];
+  CMS_DATA.platforms.push({
+    id: 'plat-' + Date.now(),
+    name: 'New Platform',
+    src: '/assets/images/thumbs/wix-studio.png',
+    alt: 'Platform Logo',
+    link: '',
+    order: CMS_DATA.platforms.length + 1
+  });
+  populatePlatforms();
+  showToast('New platform added. Click "Save Platform Logos" to publish.', 'info');
+}
+
+function removePlatform(idx) {
+  if (!CMS_DATA.platforms || !CMS_DATA.platforms[idx]) return;
+  const p = CMS_DATA.platforms[idx];
+  if (confirm(`Are you sure you want to delete "${p.name || 'this platform'}"?`)) {
+    CMS_DATA.platforms.splice(idx, 1);
+    populatePlatforms();
+    showToast('Platform removed. Click "Save Platform Logos" to persist.', 'info');
+  }
+}
+
+window.updatePlatPreview = function(idx) {
+  const input = document.getElementById(`platSrc_${idx}`);
+  const img = document.getElementById(`platPreview_${idx}`);
+  if (input && img) img.src = input.value;
+};
+
+window.uploadPlatformLogo = async function(idx) {
+  const fileInput = document.getElementById(`platFile_${idx}`);
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  const formData = new FormData();
+  formData.append('files', file);
+  formData.append('slot', 'Platform Logo');
+
+  setSaveStatus('saving', 'Uploading platform logo...');
+  try {
+    const res = await fetch('/api/admin/media/upload', {
+      method: 'POST',
+      headers: { 'x-csrf-token': CSRF_TOKEN },
+      body: formData
+    });
+    if (!res.ok) throw new Error('Upload failed');
+    const data = await res.json();
+    if (data.media && data.media.length > 0) {
+      const uploadedUrl = data.media[0].url;
+      const input = document.getElementById(`platSrc_${idx}`);
+      if (input) input.value = uploadedUrl;
+      const img = document.getElementById(`platPreview_${idx}`);
+      if (img) img.src = uploadedUrl;
+      if (CMS_DATA.platforms && CMS_DATA.platforms[idx]) {
+        CMS_DATA.platforms[idx].src = uploadedUrl;
+      }
+      showToast('Platform logo uploaded! Click "Save Changes" to publish.', 'success');
+      setSaveStatus('saved', 'Logo uploaded');
+    }
+  } catch (err) {
+    showToast(err.message || 'Upload failed', 'error');
+    setSaveStatus('saved', 'Upload failed');
+  }
+};
+
 function savePlatforms() {
   const platforms = CMS_DATA.platforms || [];
   platforms.forEach((p, idx) => {
-    p.name = document.getElementById(`platName_${idx}`).value.trim();
-    p.src = document.getElementById(`platSrc_${idx}`).value.trim();
-    p.alt = p.name + ' Logo';
+    const nameInput = document.getElementById(`platName_${idx}`);
+    const srcInput = document.getElementById(`platSrc_${idx}`);
+    if (nameInput) p.name = nameInput.value.trim();
+    if (srcInput) p.src = srcInput.value.trim();
+    p.alt = (p.name || 'Platform') + ' Logo';
+    p.order = idx + 1;
   });
   saveFullContent(CMS_DATA, 'Platform logos updated successfully');
 }
@@ -719,6 +869,307 @@ function removeSocialLink(idx) {
   CMS_DATA.contactInfo.socialLinks.splice(idx, 1);
   populateContactInfo();
 }
+
+// 4.10b Header Editor
+function populateHeader() {
+  if (!CMS_DATA.header) {
+    CMS_DATA.header = {
+      logo: '/assets/images/thumbs/final logo-header.png',
+      logoAlt: 'Moiz Studio Logo',
+      logoMaxWidth: '250px',
+      menuItems: [],
+      ctaButton: { text: "LET'S WORK TOGETHER", link: '', visible: true }
+    };
+  }
+  const h = CMS_DATA.header;
+
+  const logoInput = document.getElementById('headerLogoUrl');
+  const logoAltInput = document.getElementById('headerLogoAlt');
+  const logoWidthInput = document.getElementById('headerLogoMaxWidth');
+  const logoPreview = document.getElementById('headerLogoPreview');
+
+  if (logoInput) logoInput.value = h.logo || '';
+  if (logoAltInput) logoAltInput.value = h.logoAlt || 'Moiz Studio Logo';
+  if (logoWidthInput) logoWidthInput.value = h.logoMaxWidth || '250px';
+  if (logoPreview) logoPreview.src = h.logo || '/assets/images/thumbs/final logo-header.png';
+
+  const cta = h.ctaButton || {};
+  const ctaText = document.getElementById('headerCtaText');
+  const ctaLink = document.getElementById('headerCtaLink');
+  const ctaVisible = document.getElementById('headerCtaVisible');
+  if (ctaText) ctaText.value = cta.text || "LET'S WORK TOGETHER";
+  if (ctaLink) ctaLink.value = cta.link || '';
+  if (ctaVisible) ctaVisible.checked = cta.visible !== false;
+
+  renderHeaderMenuItems();
+}
+
+function renderHeaderMenuItems() {
+  const container = document.getElementById('headerMenuItemsRepeater');
+  if (!container) return;
+  const items = CMS_DATA.header?.menuItems || [];
+
+  if (items.length === 0) {
+    container.innerHTML = '<p style="color: #71717a; font-size: 13px; padding: 12px 0;">No menu items defined. Click "Add Menu Item" above to add one.</p>';
+    return;
+  }
+
+  let html = '';
+  items.forEach((item, idx) => {
+    html += `
+      <div class="repeater-item" style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px;">
+        <button type="button" class="repeater-remove-btn" onclick="removeHeaderMenuItem(${idx})" title="Delete Menu Item"><i class="ph-bold ph-trash"></i></button>
+        <div class="form-group" style="margin-bottom: 0; flex: 2; min-width: 140px;">
+          <label class="form-label">Menu Label</label>
+          <input type="text" class="form-control" id="menuLabel_${idx}" value="${escapeHtml(item.label || '')}" placeholder="e.g. Services" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0; flex: 2; min-width: 160px;">
+          <label class="form-label">Link URL / Path</label>
+          <input type="text" class="form-control" id="menuUrl_${idx}" value="${escapeHtml(item.url || '')}" placeholder="/services" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 120px;">
+          <label class="form-label">Section ID (optional)</label>
+          <input type="text" class="form-control" id="menuSection_${idx}" value="${escapeHtml(item.section || '')}" placeholder="services" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0; display: flex; align-items: center; gap: 8px; padding-bottom: 10px;">
+          <input type="checkbox" id="menuVisible_${idx}" ${item.visible !== false ? 'checked' : ''} style="width: 18px; height: 18px;" />
+          <label for="menuVisible_${idx}" style="font-size: 13px; cursor: pointer;">Visible</label>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+window.addHeaderMenuItem = function() {
+  if (!CMS_DATA.header) CMS_DATA.header = {};
+  if (!CMS_DATA.header.menuItems) CMS_DATA.header.menuItems = [];
+  CMS_DATA.header.menuItems.push({
+    id: 'menu-' + Date.now(),
+    label: 'New Link',
+    url: '/',
+    section: '',
+    visible: true,
+    order: CMS_DATA.header.menuItems.length + 1
+  });
+  renderHeaderMenuItems();
+};
+
+window.removeHeaderMenuItem = function(idx) {
+  if (!CMS_DATA.header || !CMS_DATA.header.menuItems) return;
+  CMS_DATA.header.menuItems.splice(idx, 1);
+  renderHeaderMenuItems();
+};
+
+window.updateHeaderLogoPreview = function() {
+  const url = document.getElementById('headerLogoUrl').value.trim();
+  const img = document.getElementById('headerLogoPreview');
+  if (img && url) img.src = url;
+};
+
+window.uploadHeaderLogo = async function() {
+  const fileInput = document.getElementById('headerLogoFileInput');
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  const formData = new FormData();
+  formData.append('files', file);
+  formData.append('slot', 'Header Logo');
+
+  setSaveStatus('saving', 'Uploading header logo...');
+  try {
+    const res = await fetch('/api/admin/media/upload', {
+      method: 'POST',
+      headers: { 'x-csrf-token': CSRF_TOKEN },
+      body: formData
+    });
+    if (!res.ok) throw new Error('Upload failed');
+    const data = await res.json();
+    if (data.media && data.media.length > 0) {
+      const uploadedUrl = data.media[0].url;
+      document.getElementById('headerLogoUrl').value = uploadedUrl;
+      document.getElementById('headerLogoPreview').src = uploadedUrl;
+      if (CMS_DATA.header) CMS_DATA.header.logo = uploadedUrl;
+      showToast('Header logo uploaded successfully! Click "Save Header Settings" to publish.', 'success');
+      setSaveStatus('saved', 'Logo uploaded');
+    }
+  } catch (err) {
+    showToast(err.message || 'Upload failed', 'error');
+    setSaveStatus('saved', 'Upload failed');
+  }
+};
+
+// 4.10c Footer Editor
+function populateFooter() {
+  if (!CMS_DATA.footer) {
+    CMS_DATA.footer = {
+      tagline: 'HAVE A WEBSITE PROJECT IN MIND?',
+      heading: "LET'S BUILD SOMETHING THAT WORKS.",
+      description: "Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let's discuss your requirements and find the right solution.",
+      btn1Text: 'START A PROJECT',
+      btn1Link: '',
+      btn2Text: 'VIEW MY WORK',
+      btn2Link: '/work',
+      profileThumb: 'assets/images/thumbs/footer-three-thumb.jpg',
+      profileName: 'Abdul Moiz',
+      profileTitle: 'Wix Studio Expert Web Designer Wix Velo',
+      profileBio: 'I design premium, responsive and functional websites for startups and businesses using Wix Studio, Wix Editor, Figma and Wix Velo.',
+      logo: '/assets/images/thumbs/final logo-footer.png',
+      logoMaxWidth: '200px',
+      subText: 'Abdul Moiz Wix Studio Expert Web Designer Wix Velo',
+      copyrightText: '© 2026 Moiz Studio. All rights reserved.',
+      bottomBrandTitle: 'Moiz Studio',
+      quickLinks: []
+    };
+  }
+  const f = CMS_DATA.footer;
+
+  // Banner
+  document.getElementById('footerCtaTagline').value = f.tagline || '';
+  document.getElementById('footerCtaHeading').value = f.heading || '';
+  document.getElementById('footerCtaDesc').value = f.description || '';
+  document.getElementById('footerBtn1Text').value = f.btn1Text || 'START A PROJECT';
+  document.getElementById('footerBtn1Link').value = f.btn1Link || '';
+  document.getElementById('footerBtn2Text').value = f.btn2Text || 'VIEW MY WORK';
+  document.getElementById('footerBtn2Link').value = f.btn2Link || '/work';
+
+  // Profile Card
+  document.getElementById('footerProfileThumb').value = f.profileThumb || '';
+  document.getElementById('footerProfileThumbPreview').src = f.profileThumb || '/assets/images/thumbs/footer-three-thumb.jpg';
+  document.getElementById('footerProfileName').value = f.profileName || 'Abdul Moiz';
+  document.getElementById('footerProfileTitle').value = f.profileTitle || '';
+  document.getElementById('footerProfileBio').value = f.profileBio || '';
+
+  // Branding
+  document.getElementById('footerLogoUrl').value = f.logo || '';
+  document.getElementById('footerLogoPreview').src = f.logo || '/assets/images/thumbs/final logo-footer.png';
+  document.getElementById('footerSubText').value = f.subText || '';
+  document.getElementById('footerCopyrightText').value = f.copyrightText || '';
+  document.getElementById('footerBottomBrandTitle').value = f.bottomBrandTitle || 'Moiz Studio';
+
+  // Quick Links Repeater
+  renderFooterQuickLinks();
+}
+
+function renderFooterQuickLinks() {
+  const container = document.getElementById('footerQuickLinksRepeater');
+  if (!container) return;
+  const links = CMS_DATA.footer?.quickLinks || [];
+
+  if (links.length === 0) {
+    container.innerHTML = '<p style="color: #71717a; font-size: 13px; padding: 12px 0;">No quick links defined. Click "Add Quick Link" to add one.</p>';
+    return;
+  }
+
+  let html = '';
+  links.forEach((l, idx) => {
+    html += `
+      <div class="repeater-item" style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px;">
+        <button type="button" class="repeater-remove-btn" onclick="removeFooterQuickLink(${idx})" title="Delete Quick Link"><i class="ph-bold ph-trash"></i></button>
+        <div class="form-group" style="margin-bottom: 0; flex: 2; min-width: 150px;">
+          <label class="form-label">Link Label</label>
+          <input type="text" class="form-control" id="quickLinkLabel_${idx}" value="${escapeHtml(l.label || '')}" placeholder="e.g. WORK" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0; flex: 3; min-width: 200px;">
+          <label class="form-label">URL / Destination</label>
+          <input type="text" class="form-control" id="quickLinkUrl_${idx}" value="${escapeHtml(l.url || '')}" placeholder="/work" />
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+window.addFooterQuickLink = function() {
+  if (!CMS_DATA.footer) CMS_DATA.footer = {};
+  if (!CMS_DATA.footer.quickLinks) CMS_DATA.footer.quickLinks = [];
+  CMS_DATA.footer.quickLinks.push({
+    id: 'ql-' + Date.now(),
+    label: 'NEW LINK',
+    url: '/',
+    order: CMS_DATA.footer.quickLinks.length + 1
+  });
+  renderFooterQuickLinks();
+};
+
+window.removeFooterQuickLink = function(idx) {
+  if (!CMS_DATA.footer || !CMS_DATA.footer.quickLinks) return;
+  CMS_DATA.footer.quickLinks.splice(idx, 1);
+  renderFooterQuickLinks();
+};
+
+window.updateFooterProfilePreview = function() {
+  const url = document.getElementById('footerProfileThumb').value.trim();
+  const img = document.getElementById('footerProfileThumbPreview');
+  if (img && url) img.src = url;
+};
+
+window.updateFooterLogoPreview = function() {
+  const url = document.getElementById('footerLogoUrl').value.trim();
+  const img = document.getElementById('footerLogoPreview');
+  if (img && url) img.src = url;
+};
+
+window.uploadFooterProfileThumb = async function() {
+  const fileInput = document.getElementById('footerProfileThumbFileInput');
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  const formData = new FormData();
+  formData.append('files', file);
+  formData.append('slot', 'Footer Profile Avatar');
+
+  setSaveStatus('saving', 'Uploading avatar...');
+  try {
+    const res = await fetch('/api/admin/media/upload', {
+      method: 'POST',
+      headers: { 'x-csrf-token': CSRF_TOKEN },
+      body: formData
+    });
+    if (!res.ok) throw new Error('Upload failed');
+    const data = await res.json();
+    if (data.media && data.media.length > 0) {
+      const uploadedUrl = data.media[0].url;
+      document.getElementById('footerProfileThumb').value = uploadedUrl;
+      document.getElementById('footerProfileThumbPreview').src = uploadedUrl;
+      if (CMS_DATA.footer) CMS_DATA.footer.profileThumb = uploadedUrl;
+      showToast('Profile photo uploaded! Click "Save Footer Settings" to publish.', 'success');
+      setSaveStatus('saved', 'Photo uploaded');
+    }
+  } catch (err) {
+    showToast(err.message || 'Upload failed', 'error');
+    setSaveStatus('saved', 'Upload failed');
+  }
+};
+
+window.uploadFooterLogo = async function() {
+  const fileInput = document.getElementById('footerLogoFileInput');
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  const formData = new FormData();
+  formData.append('files', file);
+  formData.append('slot', 'Footer Logo');
+
+  setSaveStatus('saving', 'Uploading footer logo...');
+  try {
+    const res = await fetch('/api/admin/media/upload', {
+      method: 'POST',
+      headers: { 'x-csrf-token': CSRF_TOKEN },
+      body: formData
+    });
+    if (!res.ok) throw new Error('Upload failed');
+    const data = await res.json();
+    if (data.media && data.media.length > 0) {
+      const uploadedUrl = data.media[0].url;
+      document.getElementById('footerLogoUrl').value = uploadedUrl;
+      document.getElementById('footerLogoPreview').src = uploadedUrl;
+      if (CMS_DATA.footer) CMS_DATA.footer.logo = uploadedUrl;
+      showToast('Footer logo uploaded! Click "Save Footer Settings" to publish.', 'success');
+      setSaveStatus('saved', 'Logo uploaded');
+    }
+  } catch (err) {
+    showToast(err.message || 'Upload failed', 'error');
+    setSaveStatus('saved', 'Upload failed');
+  }
+};
 
 // 4.11 Inbox Table
 function populateInbox() {
@@ -1144,6 +1595,102 @@ function setupForms() {
 
     saveFullContent(CMS_DATA, 'Website settings saved');
   });
+
+  // Header Editor Form
+  const headerForm = document.getElementById('headerEditorForm');
+  if (headerForm) {
+    headerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!CMS_DATA.header) CMS_DATA.header = {};
+      const h = CMS_DATA.header;
+
+      h.logo = document.getElementById('headerLogoUrl').value.trim();
+      h.logoAlt = document.getElementById('headerLogoAlt').value.trim();
+      h.logoMaxWidth = document.getElementById('headerLogoMaxWidth').value.trim();
+
+      if (!h.ctaButton) h.ctaButton = {};
+      h.ctaButton.text = document.getElementById('headerCtaText').value.trim();
+      h.ctaButton.link = document.getElementById('headerCtaLink').value.trim();
+      h.ctaButton.visible = document.getElementById('headerCtaVisible').checked;
+
+      // Update menu items from input fields
+      (h.menuItems || []).forEach((item, idx) => {
+        const lbl = document.getElementById(`menuLabel_${idx}`);
+        const u = document.getElementById(`menuUrl_${idx}`);
+        const sec = document.getElementById(`menuSection_${idx}`);
+        const vis = document.getElementById(`menuVisible_${idx}`);
+        if (lbl) item.label = lbl.value.trim();
+        if (u) item.url = u.value.trim();
+        if (sec) item.section = sec.value.trim();
+        if (vis) item.visible = vis.checked;
+        item.order = idx + 1;
+      });
+
+      if (CMS_DATA.settings && h.logo) {
+        CMS_DATA.settings.headerLogo = h.logo;
+      }
+
+      saveFullContent(CMS_DATA, 'Header settings updated and published successfully');
+    });
+  }
+
+  // Footer Editor Form
+  const footerForm = document.getElementById('footerEditorForm');
+  if (footerForm) {
+    footerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!CMS_DATA.footer) CMS_DATA.footer = {};
+      const f = CMS_DATA.footer;
+
+      f.tagline = document.getElementById('footerCtaTagline').value.trim();
+      f.heading = document.getElementById('footerCtaHeading').value.trim();
+      f.description = document.getElementById('footerCtaDesc').value.trim();
+      f.btn1Text = document.getElementById('footerBtn1Text').value.trim();
+      f.btn1Link = document.getElementById('footerBtn1Link').value.trim();
+      f.btn2Text = document.getElementById('footerBtn2Text').value.trim();
+      f.btn2Link = document.getElementById('footerBtn2Link').value.trim();
+
+      f.profileThumb = document.getElementById('footerProfileThumb').value.trim();
+      f.profileName = document.getElementById('footerProfileName').value.trim();
+      f.profileTitle = document.getElementById('footerProfileTitle').value.trim();
+      f.profileBio = document.getElementById('footerProfileBio').value.trim();
+
+      f.logo = document.getElementById('footerLogoUrl').value.trim();
+      f.subText = document.getElementById('footerSubText').value.trim();
+      f.copyrightText = document.getElementById('footerCopyrightText').value.trim();
+      f.bottomBrandTitle = document.getElementById('footerBottomBrandTitle').value.trim();
+
+      // Update quick links from inputs
+      (f.quickLinks || []).forEach((item, idx) => {
+        const lbl = document.getElementById(`quickLinkLabel_${idx}`);
+        const u = document.getElementById(`quickLinkUrl_${idx}`);
+        if (lbl) item.label = lbl.value.trim();
+        if (u) item.url = u.value.trim();
+        item.order = idx + 1;
+      });
+
+      // Synchronize to home.ctaSection and settings for consistency
+      if (CMS_DATA.home && CMS_DATA.home.ctaSection) {
+        const cta = CMS_DATA.home.ctaSection;
+        cta.tagline = f.tagline;
+        cta.heading = f.heading;
+        cta.description = f.description;
+        cta.btn1Text = f.btn1Text;
+        cta.btn1Link = f.btn1Link;
+        cta.btn2Text = f.btn2Text;
+        cta.btn2Link = f.btn2Link;
+        cta.profileThumb = f.profileThumb;
+        cta.profileName = f.profileName;
+        cta.profileTitle = f.profileTitle;
+        cta.profileBio = f.profileBio;
+      }
+      if (CMS_DATA.settings && f.logo) {
+        CMS_DATA.settings.footerLogo = f.logo;
+      }
+
+      saveFullContent(CMS_DATA, 'Footer settings updated and published successfully');
+    });
+  }
 
   // Change Password Form
   document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {

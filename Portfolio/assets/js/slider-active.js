@@ -117,12 +117,22 @@
 
   ////////////////////////////////////////////////////
   // 06. Testimonial Three Js
-  if ($(".testimonial-three-active").length) {
-    var testimonialSlider = new Swiper(".testimonial-three-active", {
+  window.initTestimonialSlider = function () {
+    if (!$(".testimonial-three-active").length) return;
+    if (window.testimonialSwiperInstance && typeof window.testimonialSwiperInstance.destroy === 'function') {
+      try {
+        window.testimonialSwiperInstance.destroy(true, true);
+      } catch (e) {}
+      window.testimonialSwiperInstance = null;
+    }
+    var slideCount = $(".testimonial-three-active .swiper-slide").length;
+    if (slideCount === 0) return;
+
+    window.testimonialSwiperInstance = new Swiper(".testimonial-three-active", {
       slidesPerView: 1,
       spaceBetween: 24,
       speed: 600,
-      loop: true,
+      loop: slideCount > 2,
       autoplay: {
         delay: 5000,
         disableOnInteraction: false,
@@ -146,12 +156,14 @@
           spaceBetween: 24,
         },
         1200: {
-          slidesPerView: 3,
+          slidesPerView: Math.min(3, slideCount),
           spaceBetween: 30,
         },
       },
     });
-  }
+  };
+
+  window.initTestimonialSlider();
 
   ////////////////////////////////////////////////////
   // 07. Case Study Visuals Slider Js

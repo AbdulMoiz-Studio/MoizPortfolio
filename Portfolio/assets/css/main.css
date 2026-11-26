@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Phudu:wght@300..900&display=swap");
 /* Media Breakpoint for Each Device End */
 /* ======================= Css table of contents Start =================================
    
@@ -9473,13 +9474,17 @@ body.tw-magic-cursor #magic-cursor {
   }
 }
 
-.portfolio-list ul li a {
+.portfolio-list ul li a,
+.portfolio-list ul li span {
   border: 1px solid rgba(2, 9, 15, 0.1);
   border-radius: 90px;
   padding: 6px 20px 6px 40px;
+  display: inline-block;
+  position: relative;
 }
 
-.portfolio-list ul li a::before {
+.portfolio-list ul li a::before,
+.portfolio-list ul li span::before {
   content: "";
   position: absolute;
   width: 10px;
@@ -9492,21 +9497,61 @@ body.tw-magic-cursor #magic-cursor {
   transition: 0.4s;
 }
 
-.portfolio-list ul li a:hover::before {
+.portfolio-list ul li a:hover::before,
+.portfolio-list ul li span:hover::before {
   background: hsl(var(--white));
 }
 
-.portfolio-two-list ul li a {
+/* Portfolio Tags - Clean pills without bullet dots */
+.portfolio-three-list ul li a::before,
+.portfolio-three-list ul li span::before,
+.portfolio-list ul li a::before,
+.portfolio-list ul li span::before {
+  display: none !important;
+  content: none !important;
+}
+
+.portfolio-three-list ul li a,
+.portfolio-three-list ul li span,
+.portfolio-list ul li a,
+.portfolio-list ul li span {
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  background: rgba(0, 0, 0, 0.02) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.4 !important;
+}
+
+.portfolio-two-list ul li a,
+.portfolio-two-list ul li span {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 90px;
   padding: 6px 20px 6px 40px;
+  display: inline-block;
+  position: relative;
 }
 
-.portfolio-two-list ul li a::before {
+.portfolio-two-list ul li a::before,
+.portfolio-two-list ul li span::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  inset-block-start: 50%;
+  inset-inline-start: 20px;
   background: hsl(var(--white));
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: 0.4s;
 }
 
-.portfolio-two-list ul li a:hover::before {
+.portfolio-two-list ul li a:hover::before,
+.portfolio-two-list ul li span:hover::before {
   background: hsl(var(--black));
 }
 
@@ -12187,6 +12232,35 @@ body.tw-magic-cursor #magic-cursor {
   border-radius: 4px;
   background: var(--main-two-600) !important;
   opacity: 1;
+}
+
+/* Global Horizontal Overflow Prevention & Tag Safeguards */
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100vw;
+}
+
+@supports not (overflow-x: clip) {
+  html, body {
+    overflow-x: hidden;
+  }
+}
+
+.process-step-desc {
+  color: #cbd5e1 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.portfolio-two-list span.cursor-default {
+  cursor: default !important;
+  user-select: none;
 }
 
 /*# sourceMappingURL=main.css.map */

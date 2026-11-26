@@ -2,7 +2,7 @@
   "admin": {
     "username": "abdulmoiz",
     "isDefaultCredentials": true,
-    "lastLogin": "2026-10-19T01:00:49.205Z",
+    "lastLogin": "2026-11-26T08:11:55.657Z",
     "failedAttempts": 0,
     "lockoutUntil": null,
     "passwordHash": "$2b$12$YGi2.4BC5OIMoqmN0Hp/KeiyJ.UupLqtaDQr4pZOuJegAimg2QGqW"
@@ -82,7 +82,7 @@
   },
   "home": {
     "hero": {
-      "badgeTitle": "WIX STUDIO EXPERT",
+      "badgeTitle": "WEB DEVELOPER",
       "heading": "Custom Wix Website Development for Startups & Businesses",
       "description": "I design and build premium, responsive Wix websites for startups and businesses combining strategic UI/UX design, Wix Studio development, custom functionality and SEO-ready foundations.",
       "badgeDesktop": "WEB DESIGN, DEVELOPMENT, UI/UX",
@@ -90,7 +90,7 @@
       "btn1Text": "VIEW MY WORK",
       "btn1Link": "/work",
       "btn2Text": "LET'S WORK TOGETHER",
-      "btn2Link": "https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect",
+      "btn2Link": "/contact",
       "image": "assets/images/shapes/banner-three-man.png"
     },
     "stats": [
@@ -162,7 +162,7 @@
       "btn1Link": "https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect",
       "btn2Text": "VIEW MY WORK",
       "btn2Link": "/work",
-      "profileThumb": "assets/images/thumbs/footer-three-thumb.jpg",
+      "profileThumb": "/uploads/footer-three-thumb-1795592657230.webp",
       "profileName": "Abdul Moiz",
       "profileTitle": "Wix Studio Expert Web Designer Wix Velo",
       "profileBio": "I design premium, responsive and functional websites for startups and businesses using Wix Studio, Wix Editor, Figma and Wix Velo."
@@ -170,8 +170,8 @@
   },
   "workPage": {
     "breadcrumb": "WORK / SELECTED PROJECTS",
-    "title": "Works that",
-    "titleAccent": "Power Growth",
+    "title": "I Turn Ideas into Wesites",
+    "titleAccent": "That Deliver Results",
     "intro": "Explore premium Wix Studio websites and case studies by Abdul Moiz. High-converting, responsive websites built with custom Velo, bold UI/UX, and on-page SEO.",
     "statsPillCount": "80+",
     "statsPillLabel": "Projects Done",
@@ -179,8 +179,8 @@
     "trustedPartners": [
       {
         "id": "partner-2",
-        "name": "Nexus Data",
-        "src": "/assets/images/industries/placeholder-2.svg",
+        "name": "VanityXo",
+        "src": "/uploads/logo-on-dark-1795591998072.svg",
         "alt": "Nexus Data - Trusted Client Logo",
         "order": 2
       },
@@ -245,35 +245,31 @@
   "services": [
     {
       "id": "srv-1",
-      "number": "01",
       "title": "Wix Studio Design",
+      "number": "01",
       "description": "Premium, responsive Wix Studio website design focused on user experience, visual quality and your business goals.",
       "bullets": [
         "Wix Studio",
         "Responsive Web Design",
         "UI/UX Design"
       ],
-      "link": "#contact",
       "price": "",
-      "priceStartingFrom": "",
       "showPrice": false,
-      "order": 1
+      "link": "#contact"
     },
     {
       "id": "srv-2",
+      "title": "Website Development",
       "number": "02",
-      "title": "Wix Website Development",
-      "description": "Complete Wix website development with responsive layouts, CMS, dynamic content, interactions and business-focused functionality.",
+      "description": "Complete website development with responsive layouts, CMS, dynamic content, interactions and business-focused functionality.",
       "bullets": [
-        "Wix Studio Development",
+        "Web Development",
         "CMS & Dynamic Content",
         "Responsive Breakpoints"
       ],
-      "link": "#contact",
       "price": "",
-      "priceStartingFrom": "",
       "showPrice": false,
-      "order": 2
+      "link": "#contact"
     },
     {
       "id": "srv-3",
@@ -572,7 +568,7 @@
       "slug": "vanityxo",
       "title": "VanityXo",
       "status": "published",
-      "featured": false,
+      "featured": true,
       "order": 4,
       "subtitle": "Business Platform",
       "categorySubtitle": "WIX STUDIO & CUSTOM DASHBOARD",
@@ -735,13 +731,20 @@
       "rating": 5,
       "visible": true,
       "order": 4
+    },
+    {
+      "id": "t-1792584913658",
+      "quote": "Great work. Highl recomended",
+      "author": "Mark",
+      "role": "Business Owner",
+      "visible": true
     }
   ],
   "platforms": [
     {
       "id": "plat-1",
       "name": "Wix Studio",
-      "src": "assets/images/thumbs/wix studio-updated.png",
+      "src": "/assets/images/thumbs/wix studio-updated.png",
       "alt": "Wix Studio Logo",
       "link": "",
       "order": 1
@@ -749,7 +752,7 @@
     {
       "id": "plat-2",
       "name": "Wix Editor",
-      "src": "assets/images/thumbs/wix editor-updated.png",
+      "src": "/assets/images/thumbs/wix editor-updated.png",
       "alt": "Wix Editor Logo",
       "link": "",
       "order": 2
@@ -757,7 +760,7 @@
     {
       "id": "plat-3",
       "name": "Wix Velo",
-      "src": "assets/images/thumbs/wix velo.png",
+      "src": "/assets/images/thumbs/wix velo.png",
       "alt": "Wix Velo Logo",
       "link": "",
       "order": 3
@@ -765,7 +768,7 @@
     {
       "id": "plat-4",
       "name": "Figma",
-      "src": "assets/images/thumbs/figma-updated.png",
+      "src": "/assets/images/thumbs/figma-updated.png",
       "alt": "Figma Logo",
       "link": "",
       "order": 4
@@ -773,7 +776,7 @@
     {
       "id": "plat-5",
       "name": "Wix CMS",
-      "src": "assets/images/thumbs/wix cms-updated.png",
+      "src": "/assets/images/thumbs/wix cms-updated.png",
       "alt": "Wix CMS Logo",
       "link": "",
       "order": 5
@@ -781,7 +784,7 @@
     {
       "id": "plat-6",
       "name": "Wix e-commerce",
-      "src": "assets/images/thumbs/wix ecomm updated.png",
+      "src": "/assets/images/thumbs/wix ecomm updated.png",
       "alt": "Wix e-commerce Logo",
       "link": "",
       "order": 6
@@ -789,7 +792,7 @@
     {
       "id": "plat-7",
       "name": "Wix Apps",
-      "src": "assets/images/thumbs/wix apps logo.png",
+      "src": "/assets/images/thumbs/wix apps logo.png",
       "alt": "Wix Apps Logo",
       "link": "",
       "order": 7
@@ -797,7 +800,7 @@
     {
       "id": "plat-8",
       "name": "SEO",
-      "src": "assets/images/thumbs/seo updated.png",
+      "src": "/assets/images/thumbs/seo updated.png",
       "alt": "SEO Logo",
       "link": "",
       "order": 8
@@ -1062,5 +1065,101 @@
       "uploadedAt": "2026-10-18T01:13:16.441Z"
     }
   ],
-  "backups": []
+  "backups": [],
+  "header": {
+    "logo": "/assets/images/thumbs/final logo-header.png",
+    "logoAlt": "Moiz Studio Logo",
+    "logoMaxWidth": "250px",
+    "menuItems": [
+      {
+        "id": "menu-1",
+        "label": "About",
+        "url": "/about",
+        "section": "about",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "menu-2",
+        "label": "Services",
+        "url": "/services",
+        "section": "services",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "menu-3",
+        "label": "Work",
+        "url": "/work",
+        "section": "",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "menu-4",
+        "label": "Process",
+        "url": "/process",
+        "section": "process",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "menu-5",
+        "label": "Testimonials",
+        "url": "/testimonials",
+        "section": "testimonials",
+        "visible": true,
+        "order": 5
+      }
+    ],
+    "ctaButton": {
+      "text": "LET'S WORK TOGETHER",
+      "link": "#contact",
+      "visible": true
+    }
+  },
+  "footer": {
+    "tagline": "HAVE A WEBSITE PROJECT IN MIND?",
+    "heading": "LET'S BUILD SOMETHING THAT WORKS.",
+    "description": "Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let's discuss your requirements and find the right solution.",
+    "btn1Text": "START A PROJECT",
+    "btn1Link": "https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect",
+    "btn2Text": "VIEW MY WORK",
+    "btn2Link": "/work",
+    "profileThumb": "/uploads/footer-three-thumb-1795592657230.webp",
+    "profileName": "Abdul Moiz",
+    "profileTitle": "Wix Studio Expert Web Designer Wix Velo",
+    "profileBio": "I design premium, responsive and functional websites for startups and businesses using Wix Studio, Wix Editor, Figma and Wix Velo.",
+    "logo": "/assets/images/thumbs/final logo-footer.png",
+    "logoMaxWidth": "200px",
+    "subText": "Abdul Moiz Wix Studio Expert Web Designer Wix Velo",
+    "copyrightText": "© 2026 Moiz Studio. All rights reserved.",
+    "bottomBrandTitle": "Moiz Studio",
+    "quickLinks": [
+      {
+        "id": "ql-1",
+        "label": "WORK",
+        "url": "/work",
+        "order": 1
+      },
+      {
+        "id": "ql-2",
+        "label": "ABOUT",
+        "url": "/about",
+        "order": 2
+      },
+      {
+        "id": "ql-3",
+        "label": "SERVICES",
+        "url": "/services",
+        "order": 3
+      },
+      {
+        "id": "ql-4",
+        "label": "Process",
+        "url": "/process",
+        "order": 4
+      }
+    ]
+  }
 }

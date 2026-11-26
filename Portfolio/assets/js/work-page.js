@@ -13,7 +13,8 @@
     return;
   }
 
-  const { projects, industryPartners } = window.WORKS_DATA;
+  let projects = window.WORKS_DATA ? window.WORKS_DATA.projects : [];
+  let industryPartners = window.WORKS_DATA ? window.WORKS_DATA.industryPartners : [];
 
   // State
   let currentSlide = 0;
@@ -64,7 +65,7 @@
   // -------------------------------------------------------------------------
   // 2. Hero Project Slideshow (Exactly 3 featured projects)
   // -------------------------------------------------------------------------
-  const featuredProjects = projects.filter((p) => p.featured);
+  let featuredProjects = projects.filter((p) => p.featured);
 
   function renderSlideshow() {
     if (!slideTrackEl || !progressSegsEl || featuredProjects.length === 0) return;
@@ -75,7 +76,7 @@
     featuredProjects.forEach((proj, idx) => {
       // Slide markup
       const slide = document.createElement("a");
-      slide.href = proj.url;
+      slide.href = proj.url || (proj.slug ? `/work/${proj.slug}` : "#");
       slide.className = `work-slide ${idx === 0 ? "is-active" : ""}`;
       slide.setAttribute("role", "group");
       slide.setAttribute("aria-roledescription", "slide");
@@ -437,12 +438,13 @@
     }
 
     projectsGridEl.innerHTML = filtered.map(p => {
+      const projectUrl = p.url || (p.slug ? `/work/${p.slug}` : "#");
       const industryPill = `<span class="work-card-pill pill-industry">${p.industry}</span>`;
-      const servicePills = p.services.map(s => `<span class="work-card-pill">${s}</span>`).join("");
+      const servicePills = (p.services || []).map(s => `<span class="work-card-pill">${s}</span>`).join("");
 
       return `
         <article class="work-card-wrap" data-aos="fade-up" data-aos-duration="600">
-          <a href="${p.url}" class="work-card" aria-label="Read case study: ${p.title}">
+          <a href="${projectUrl}" class="work-card" aria-label="Read case study: ${p.title}">
             <div class="work-card-media">
               <img src="${p.image}" alt="${p.imageAlt}" width="600" height="412" loading="lazy" />
             </div>
@@ -539,6 +541,26 @@
     renderFilterChips();
     renderProjectsGrid();
   }
+
+  window.refreshWorkPage = function (newProjects, newWorkPage) {
+    if (Array.isArray(newProjects)) {
+      projects = newProjects.filter(p => p.status === 'published').map(p => ({
+        ...p,
+        url: p.url || (p.slug ? `/work/${p.slug}` : "#")
+      }));
+      featuredProjects = projects.filter(p => p.featured);
+    }
+    if (newWorkPage && Array.isArray(newWorkPage.trustedPartners)) {
+      industryPartners = newWorkPage.trustedPartners;
+      renderPartnersStrip();
+    }
+    if (heroCountEl) {
+      heroCountEl.textContent = `(${projects.length})`;
+    }
+    renderSlideshow();
+    renderFilterChips();
+    renderProjectsGrid();
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

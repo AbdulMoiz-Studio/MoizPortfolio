@@ -6,6 +6,10 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin Dashboard &amp; CMS | Moiz Studio</title>
   <link rel="icon" href="/assets/images/thumbs/final favicon.png" type="image/png" />
+  <!-- Google Fonts: Instrument Sans & Phudu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Phudu:wght@300..900&display=swap" />
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <!-- Admin Stylesheet -->
@@ -103,6 +107,14 @@
         <a class="nav-item" data-section="contact-page">
           <i class="ph-bold ph-address-book"></i>
           <span>Contact &amp; Socials</span>
+        </a>
+        <a class="nav-item" data-section="header-page">
+          <i class="ph-bold ph-layout"></i>
+          <span>Header Editor</span>
+        </a>
+        <a class="nav-item" data-section="footer-page">
+          <i class="ph-bold ph-newspaper"></i>
+          <span>Footer Editor</span>
         </a>
 
         <div class="nav-section-title">Operations</div>
@@ -551,11 +563,14 @@
         <!-- ============================================================== -->
         <section id="sec-platforms-page" class="admin-section">
           <div class="admin-card">
-            <div class="card-header">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
               <div>
                 <h3 class="card-title">Platforms &amp; Core Expertise Strip</h3>
-                <p class="card-subtitle">The 8 platform logos (Wix Studio, Velo, Figma, CMS, etc.) displayed across the website.</p>
+                <p class="card-subtitle">Manage, add, edit, or delete platform logos (Wix Studio, Velo, Figma, CMS, etc.) displayed across the website.</p>
               </div>
+              <button type="button" class="btn btn-primary" onclick="addPlatformRow()">
+                <i class="ph-bold ph-plus"></i> Add Platform
+              </button>
             </div>
             <div id="platformsListContainer"></div>
             <div class="form-actions">
@@ -614,6 +629,239 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary"><i class="ph-bold ph-floppy-disk"></i> Save Contact &amp; Social Info</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION: HEADER EDITOR -->
+        <!-- ============================================================== -->
+        <section id="sec-header-page" class="admin-section">
+          <form id="headerEditorForm">
+            <!-- Header Logo -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Header Logo</h3>
+                  <p class="card-subtitle">Brand logo displayed on the desktop header and mobile menu across all pages.</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 16px;">
+                <div style="width: 220px; height: 70px; background: #09090b; border: 1px solid #27272a; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 8px;">
+                  <img id="headerLogoPreview" src="/assets/images/thumbs/final logo-header.png" alt="Header Logo Preview" style="max-height: 48px; max-width: 200px; object-fit: contain;" />
+                </div>
+                <div>
+                  <div style="font-size: 13px; font-weight: 600; color: #18181b;">Dark Header Preview</div>
+                  <div style="font-size: 12px; color: #71717a;">Recommended transparent PNG or SVG with white/light brand graphics.</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                  <label class="form-label">Logo Image URL</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="text" class="form-control" id="headerLogoUrl" oninput="updateHeaderLogoPreview()" />
+                    <input type="file" id="headerLogoFileInput" accept="image/*" style="display: none;" onchange="uploadHeaderLogo()" />
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('headerLogoFileInput').click()" style="white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
+                      <i class="ph-bold ph-upload-simple"></i> Upload Logo
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label class="form-label">Logo Alt Text</label>
+                  <input type="text" class="form-control" id="headerLogoAlt" />
+                </div>
+                <div class="form-group" style="flex: 1;">
+                  <label class="form-label">Logo Max Width</label>
+                  <input type="text" class="form-control" id="headerLogoMaxWidth" placeholder="250px" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Menu Items (CRUD) -->
+            <div class="admin-card">
+              <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h3 class="card-title">Navigation Menu Items</h3>
+                  <p class="card-subtitle">Manage navigation links displayed in the desktop header and mobile drawer.</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="addHeaderMenuItem()">
+                  <i class="ph-bold ph-plus"></i> Add Menu Item
+                </button>
+              </div>
+              <div id="headerMenuItemsRepeater"></div>
+            </div>
+
+            <!-- Header CTA Button -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Header Action Button</h3>
+                  <p class="card-subtitle">The primary action button on the top-right of the header (e.g. LET'S WORK TOGETHER).</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Button Label</label>
+                  <input type="text" class="form-control" id="headerCtaText" placeholder="LET'S WORK TOGETHER" />
+                </div>
+                <div class="form-group" style="flex: 2;">
+                  <label class="form-label">Button Link / Action URL</label>
+                  <input type="text" class="form-control" id="headerCtaLink" placeholder="#contact" />
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 28px;">
+                  <input type="checkbox" id="headerCtaVisible" style="width: 18px; height: 18px;" />
+                  <label for="headerCtaVisible" style="font-size: 13px; cursor: pointer;">Show CTA Button</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary"><i class="ph-bold ph-floppy-disk"></i> Save Header Settings</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- SECTION: FOOTER EDITOR -->
+        <!-- ============================================================== -->
+        <section id="sec-footer-page" class="admin-section">
+          <form id="footerEditorForm">
+            <!-- CTA Section Banner -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Footer CTA Banner</h3>
+                  <p class="card-subtitle">The headline and intro banner above the contact form and bio.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Tagline / Sub-heading</label>
+                  <input type="text" class="form-control" id="footerCtaTagline" placeholder="HAVE A WEBSITE PROJECT IN MIND?" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Main Heading</label>
+                  <input type="text" class="form-control" id="footerCtaHeading" placeholder="LET'S BUILD SOMETHING THAT WORKS." />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description Paragraph</label>
+                <textarea class="form-control" id="footerCtaDesc" rows="3"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Primary Button Label</label>
+                  <input type="text" class="form-control" id="footerBtn1Text" placeholder="START A PROJECT" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Primary Button Link</label>
+                  <input type="text" class="form-control" id="footerBtn1Link" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Secondary Button Label</label>
+                  <input type="text" class="form-control" id="footerBtn2Text" placeholder="VIEW MY WORK" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Secondary Button Link</label>
+                  <input type="text" class="form-control" id="footerBtn2Link" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile / Bio Card in Footer -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Profile / Bio Card</h3>
+                  <p class="card-subtitle">The personal avatar, name, and specialty bio featured next to the contact form.</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 16px;">
+                <div style="width: 80px; height: 80px; background: #18181b; border: 1px solid #27272a; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                  <img id="footerProfileThumbPreview" src="/assets/images/thumbs/footer-three-thumb.jpg" alt="Profile Thumbnail Preview" style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+                <div style="flex: 1;">
+                  <label class="form-label">Avatar Photo URL</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="text" class="form-control" id="footerProfileThumb" oninput="updateFooterProfilePreview()" />
+                    <input type="file" id="footerProfileThumbFileInput" accept="image/*" style="display: none;" onchange="uploadFooterProfileThumb()" />
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('footerProfileThumbFileInput').click()" style="white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
+                      <i class="ph-bold ph-upload-simple"></i> Upload Photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="footerProfileName" placeholder="Abdul Moiz" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Title / Specialty</label>
+                  <input type="text" class="form-control" id="footerProfileTitle" placeholder="Wix Studio Expert Web Designer Wix Velo" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bio / Intro Text</label>
+                <textarea class="form-control" id="footerProfileBio" rows="3"></textarea>
+              </div>
+            </div>
+
+            <!-- Quick Links Repeater (CRUD) -->
+            <div class="admin-card">
+              <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h3 class="card-title">Footer Quick Links</h3>
+                  <p class="card-subtitle">Manage the navigation quick links shown above the back-to-top button.</p>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="addFooterQuickLink()">
+                  <i class="ph-bold ph-plus"></i> Add Quick Link
+                </button>
+              </div>
+              <div id="footerQuickLinksRepeater"></div>
+            </div>
+
+            <!-- Footer Logo & Copyright -->
+            <div class="admin-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Footer Branding &amp; Copyright</h3>
+                  <p class="card-subtitle">Footer brand logo, subtext, copyright line, and bottom watermark.</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 16px;">
+                <div style="width: 200px; height: 64px; background: #09090b; border: 1px solid #27272a; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 8px;">
+                  <img id="footerLogoPreview" src="/assets/images/thumbs/final logo-footer.png" alt="Footer Logo Preview" style="max-height: 44px; max-width: 180px; object-fit: contain;" />
+                </div>
+                <div style="flex: 1;">
+                  <label class="form-label">Footer Logo URL</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="text" class="form-control" id="footerLogoUrl" oninput="updateFooterLogoPreview()" />
+                    <input type="file" id="footerLogoFileInput" accept="image/*" style="display: none;" onchange="uploadFooterLogo()" />
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('footerLogoFileInput').click()" style="white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;">
+                      <i class="ph-bold ph-upload-simple"></i> Upload Logo
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Footer Sub-text</label>
+                  <input type="text" class="form-control" id="footerSubText" placeholder="Abdul Moiz Wix Studio Expert Web Designer Wix Velo" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Copyright Notice</label>
+                  <input type="text" class="form-control" id="footerCopyrightText" placeholder="© 2026 Moiz Studio. All rights reserved." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Bottom Brand Watermark</label>
+                  <input type="text" class="form-control" id="footerBottomBrandTitle" placeholder="Moiz Studio" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary"><i class="ph-bold ph-floppy-disk"></i> Save Footer Settings</button>
             </div>
           </form>
         </section>

@@ -33,6 +33,11 @@
     <link rel="icon" href="/assets/images/thumbs/final favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/assets/images/thumbs/final favicon.png" />
 
+    <!-- Google Fonts: Instrument Sans & Phudu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Phudu:wght@300..900&display=swap" />
+
     <!-- CSS files -->
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css" />
@@ -84,7 +89,20 @@
       }
     }
     </script>
-  </head>
+  <style id="dynamic-theme-vars">
+:root {
+  --main-two-600: #FF5A1F;
+  --main-two: 19 100% 50%;
+  --main-600: #ccff00;
+  --theme-bg: #ffffff;
+  --theme-card-bg: #f5f5f5;
+  --theme-text-heading: #09090b;
+  --theme-text-body: #3f3f46;
+  --theme-footer-bg: #09090b;
+  --theme-border: rgba(255, 255, 255, 0.12);
+}
+</style>
+</head>
   <body class="tw-magic-cursor position-relative">
     <div class="cursor"></div>
     <div class="cursor-follower"></div>
@@ -131,7 +149,7 @@
                 </a>
               </li>
               <li>
-                <a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading bg-white hover-bg-main-two-600 hover-text-white tw-transition-3" href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <a class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading bg-white hover-bg-main-two-600 hover-text-white tw-transition-3" href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                   <i class="ph ph-whatsapp-logo"></i>
                 </a>
               </li>
@@ -155,12 +173,9 @@
                 <li class="w-100">
                   <a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/testimonials" data-section="testimonials">Testimonials</a>
                 </li>
-                <li class="w-100">
-                  <a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/contact" data-section="contact">Contact</a>
-                </li>
-              </ul>
-            </nav>
-          </div>
+            </ul>
+          </nav>
+        </div>
         </div>
         <div class="tw-offcanvas-2-right right-box d-none d-md-block p-relative">
           <div class="tw-offcanvas-2-close text-end">
@@ -222,14 +237,18 @@
     </div>
     <!-- ==================== Offcanvas Mobile Menu End ==================== -->
 
-    <!-- ==================== Header Start ==================== -->
-    <header class="header header-two header-three tw-transition-all tw-z-99 position-relative">
+    <!-- ==================== Header Start Here ==================== -->
+                                                                                                                                    <header
+      class="header header-two header-three tw-transition-all tw-z-99 position-relative"
+    >
       <div class="container tw-container-1800-px">
-        <nav class="d-flex align-items-center justify-content-between position-relative">
+        <nav
+          class="d-flex align-items-center justify-content-between position-relative"
+        >
           <!-- Logo Start -->
           <div class="header-logo">
             <a href="/" data-route="/" class="link d-inline-flex align-items-center">
-              <img src="/assets/images/thumbs/final-logo-header.png" alt="Moiz Studio Logo" style="max-width: 250px;" />
+              <img src="/assets/images/thumbs/final logo-header.png" alt="Moiz Studio Logo" style="max-width: 250px;">
             </a>
           </div>
           <!-- Logo End  -->
@@ -258,24 +277,42 @@
           </div>
           <!-- Menu End  -->
 
-          <!-- Header Right Start -->
+          <!-- Header Right start -->
           <div class="header-right d-flex align-items-center tw-gap-705">
+            <!-- Menu Button Start  -->
             <div class="header-three-menu d-lg-none">
-              <button class="tw-offcanvas-open-btn tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center tw-transition-3 tw-rounded-md" aria-label="Open navigation menu">
-                <span><img class="tw-transition-3" src="/assets/images/icons/header-three-toggle.svg" alt="toggle" /></span>
+              <button
+                class="tw-offcanvas-open-btn tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center tw-transition-3 tw-rounded-md"
+                aria-label="Open navigation menu"
+              >
+                <span><img
+                    class="tw-transition-3"
+                    src="/assets/images/icons/header-three-toggle.svg"
+                    alt="toggle"
+                /></span>
               </button>
             </div>
+            <!-- Menu Button End  -->
+
+            <!-- Header Button Start  -->
             <div class="header-three-button d-none d-md-block">
-              <a class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md" href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect" target="_blank" rel="noopener noreferrer">
-                LET'S WORK TOGETHER
+              <a
+                class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md"
+                href="#contact"
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                LET&#039;S WORK TOGETHER
                 <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
               </a>
             </div>
+            <!-- Header Button End  -->
           </div>
-          <!-- Header Right End -->
+          <!-- Header Right End  -->
         </nav>
       </div>
     </header>
+    <!-- ==================== Header End Here ==================== -->
     <!-- ==================== Header End ==================== -->
 
     <main>
@@ -367,19 +404,17 @@
           </section>
           <!-- ==================== 1. Hero Section End ==================== -->
 
-          <!-- ==================== 2. Trusted-by / Industries Strip Start ==================== -->
-          <section class="work-trusted-strip-area position-relative z-1">
+                    <!-- ==================== 2. Trusted-by / Industries Strip Start ==================== -->
+                                                                                                                                                                                                                                                                                                                                                                                                                          <section class="work-trusted-strip-area position-relative z-1">
             <div class="container tw-container-1800-px">
               <p class="work-trusted-intro" data-aos="fade-up" data-aos-duration="800">
                 Over 80+ businesses globally have relied on us to craft their digital products
               </p>
               <div id="trustedPartnersRow" class="work-trusted-pill-box" data-aos="fade-up" data-aos-duration="800">
-                <div class="work-trusted-item"><img src="/assets/images/industries/placeholder-1.svg" alt="Aura Tech" width="140" height="32" loading="lazy" /></div>
-                <div class="work-trusted-item"><img src="/assets/images/industries/placeholder-2.svg" alt="Nexus Data" width="140" height="32" loading="lazy" /></div>
-                <div class="work-trusted-item"><img src="/assets/images/industries/placeholder-3.svg" alt="Pulse Labs" width="140" height="32" loading="lazy" /></div>
-                <div class="work-trusted-item"><img src="/assets/images/industries/placeholder-4.svg" alt="Venture Co" width="140" height="32" loading="lazy" /></div>
-                <div class="work-trusted-item"><img src="/assets/images/industries/placeholder-5.svg" alt="Horizon AI" width="140" height="32" loading="lazy" /></div>
-                <div class="work-trusted-item"><img src="/assets/images/industries/placeholder-6.svg" alt="Synapse" width="140" height="32" loading="lazy" /></div>
+                <div class="work-trusted-item" title="VanityXo"><img src="/uploads/logo-on-dark-1795591998072.svg" alt="Nexus Data - Trusted Client Logo" width="140" height="32" loading="lazy" /></div>
+                <div class="work-trusted-item" title="Pulse Labs"><img src="/assets/images/industries/placeholder-3.svg" alt="Pulse Labs - Trusted Client Logo" width="140" height="32" loading="lazy" /></div>
+                <div class="work-trusted-item" title="Venture Co"><img src="/assets/images/industries/placeholder-4.svg" alt="Venture Co - Trusted Client Logo" width="140" height="32" loading="lazy" /></div>
+                <div class="work-trusted-item" title="Horizon AI"><img src="/assets/images/industries/placeholder-5.svg" alt="Horizon AI - Trusted Client Logo" width="140" height="32" loading="lazy" /></div>
               </div>
             </div>
           </section>
@@ -430,7 +465,7 @@
 
                     <!-- Book Now Button (Orange with sliding circle-dot animation, white on hover) -->
                     <a
-                      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="tw-hover-btn work-sidebar-book-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-6 d-flex align-items-center justify-content-center tw-gap-2 hover-text-white text-uppercase tw-rounded-lg w-100"
@@ -461,282 +496,287 @@
           <!-- ==================== 3. Projects Section End ==================== -->
 
           <!-- ==================== 4. Contact & Footer (Exact Homepage Footer) Start ==================== -->
-          <footer id="contact" class="footer-three-area pt-120 tw-pb-10 position-relative z-1">
-            <div class="container tw-container-1800-px">
-              <div class="row justify-content-between pb-120">
-                <div class="col-xl-5 col-lg-6">
+                  <!-- ==================== Footer Three Start Here ==================== -->
+                                                                                                                                                                                                <section
+          id="contact"
+          class="footer-three-area pt-120 tw-pb-10 position-relative z-1"
+        >
+          <div class="container tw-container-1800-px">
+            <div class="row justify-content-between pb-120">
+              <div class="col-xl-5 col-lg-6">
+                <div
+                  class="footer-three-top-left tw-me-25"
+                  data-aos="fade-up"
+                  data-aos-duration="1000"
+                  data-aos-delay="200"
+                >
+                  <div class="tw-mb-3">
+                    <span class="text-main-two-600 text-uppercase fw-bold tw-text-sm tw-letter-spacing-2">
+                      HAVE A WEBSITE PROJECT IN MIND?
+                    </span>
+                  </div>
+                  <div class="tw-mb-6">
+                    <h2 class="tw-text-15 text-white tw-char-animation">
+                      LET&#039;S BUILD SOMETHING THAT WORKS.
+                    </h2>
+                  </div>
+                  <p class="text-white-50 tw-text-lg tw-mb-6">
+                    Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let&#039;s discuss your requirements and find the right solution.
+                  </p>
+                  <div class="d-flex align-items-center tw-gap-4 tw-mb-8 flex-wrap">
+                    <a
+                      class="tw-hover-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-8 d-inline-block hover-text-heading text-uppercase tw-rounded-md"
+                      href="https://api.whatsapp.com/send?phone=923098828483&amp;text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                    >
+                      START A PROJECT
+                      <span class="tw-hover-btn-circle-dot bg-white"></span>
+                    </a>
+                    <a
+                      class="tw-hover-btn border border-white-50 text-white fw-semibold tw-py-4 tw-px-8 d-inline-block hover-bg-white hover-text-heading text-uppercase tw-rounded-md tw-transition-3"
+                      href="/work"
+                    >
+                      VIEW MY WORK
+                    </a>
+                  </div>
                   <div
-                    class="footer-three-top-left tw-me-25"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="200"
+                    class="footer-three-top-info tw-p-705 tw-rounded-lg d-flex tw-gap-6"
                   >
-                    <div class="tw-mb-3">
-                      <span class="text-main-two-600 text-uppercase fw-bold tw-text-sm tw-letter-spacing-2">
-                        HAVE A WEBSITE PROJECT IN MIND?
-                      </span>
-                    </div>
-                    <div class="tw-mb-6">
-                      <h2 class="tw-text-15 text-white tw-char-animation">
-                        LET'S BUILD SOMETHING THAT WORKS.
-                      </h2>
-                    </div>
-                    <p class="text-white-50 tw-text-lg tw-mb-6">
-                      Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let's discuss your requirements and find the right solution.
-                    </p>
-                    <div class="d-flex align-items-center tw-gap-4 tw-mb-8 flex-wrap">
-                      <a
-                        class="tw-hover-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-8 d-inline-block hover-text-heading text-uppercase tw-rounded-md"
-                        href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
-                      >
-                        START A PROJECT
-                        <span class="tw-hover-btn-circle-dot bg-white"></span>
-                      </a>
-                      <a
-                        class="tw-hover-btn border border-white-50 text-white fw-semibold tw-py-4 tw-px-8 d-inline-block hover-bg-white hover-text-heading text-uppercase tw-rounded-md tw-transition-3"
-                        href="/work"
-                      >
-                        VIEW MY WORK
-                      </a>
+                    <div class="footer-three-top-thumb tw-w-160-px">
+                      <img
+                        class="tw-rounded-lg w-100"
+                        src="/uploads/footer-three-thumb-1795592657230.webp"
+                        alt="Abdul Moiz - Wix Studio Expert"
+                      />
                     </div>
                     <div
-                      class="footer-three-top-info tw-p-705 tw-rounded-lg d-flex tw-gap-6"
+                      class="footer-three-top-content d-flex justify-content-between flex-column"
                     >
-                      <div class="footer-three-top-thumb tw-w-160-px">
-                        <img
-                          class="tw-rounded-lg w-100"
-                          src="/assets/images/thumbs/footer-three-thumb.jpg"
-                          alt="Abdul Moiz - Wix Studio Expert"
-                        />
+                      <div>
+                        <h3 class="tw-text-xl text-white tw-mb-1">
+                          Abdul Moiz
+                        </h3>
+                        <p class="text-main-two-600 fw-semibold tw-text-sm tw-mb-2">
+                          Wix Studio Expert Web Designer Wix Velo
+                        </p>
+                        <p class="text-white-50 tw-text-sm">
+                          I design premium, responsive and functional websites for startups and businesses using Wix Studio, Wix Editor, Figma and Wix Velo.
+                        </p>
                       </div>
-                      <div
-                        class="footer-three-top-content d-flex justify-content-between flex-column"
-                      >
-                        <div>
-                          <h3 class="tw-text-xl text-white tw-mb-1">
-                            Abdul Moiz
-                          </h3>
-                          <p class="text-main-two-600 fw-semibold tw-text-sm tw-mb-2">
-                            Wix Studio Expert Web Designer Wix Velo
-                          </p>
-                          <p class="text-white-50 tw-text-sm">
-                            I design premium, responsive and functional websites for startups and businesses using Wix Studio, Wix Editor, Figma and Wix Velo.
-                          </p>
-                        </div>
-                        <div class="footer-three-social tw-mt-3">
-                          <ul class="d-flex align-items-center tw-gap-2">
-                            <li>
-                              <a
-                                class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                                href="https://www.linkedin.com/in/wixdesignerabdulmoiz"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="LinkedIn"
-                                ><i class="ph ph-linkedin-logo"></i
-                              ></a>
-                            </li>
-                            <li>
-                              <a
-                                class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                                href="https://www.behance.net/moizstudio"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Behance"
-                                ><i class="ph ph-behance-logo"></i
-                              ></a>
-                            </li>
-                            <li>
-                              <a
-                                class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                                href="https://github.com/AbdulMoiz-Studio"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="GitHub"
-                                ><i class="ph ph-github-logo"></i
-                              ></a>
-                            </li>
-                            <li>
-                              <a
-                                class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                                href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="WhatsApp"
-                                ><i class="ph ph-whatsapp-logo"></i
-                              ></a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-xl-6 col-lg-6">
-                  <div
-                    id="contact-form"
-                    class="footer-three-form"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="300"
-                  >
-                    <form action="#" id="main-contact-form" novalidate>
-                      <!-- Honeypot anti-spam field -->
-                      <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
-                        <label for="contact-website">Website</label>
-                        <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off" />
-                      </div>
-
-                      <div class="row">
-                        <div class="col-xl-12">
-                          <div class="position-relative tw-mb-7">
-                            <input
-                              type="text"
-                              name="firstName"
-                              id="contact-first-name"
-                              class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                              placeholder="First Name"
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div class="col-xl-12">
-                          <div class="position-relative tw-mb-7">
-                            <input
-                              type="email"
-                              name="email"
-                              id="contact-email"
-                              class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                              placeholder="Email Address"
-                              required
-                            />
-                          </div>
-                        </div>
-                        <div class="col-xl-12">
-                          <div class="position-relative tw-mb-7">
-                            <textarea
-                              name="message"
-                              id="contact-message"
-                              class="form-control bg-transparent shadow-none tw-h-196-px tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                              placeholder="Message"
-                              required
-                            ></textarea>
-                          </div>
-                        </div>
-                        <div class="col-xl-12">
-                          <div class="contact-button">
-                            <button
-                              class="tw-hover-btn bg-main-two-600 text-white tw-text-xl fw-bold tw-py-4 tw-px-10 d-inline-flex justify-content-center w-100 hover-text-heading hover-bg-white tw-transition-3 tw-rounded-lg text-uppercase"
-                              type="submit"
-                              id="contact-submit-btn"
-                            >
-                              send a message
-                            </button>
-                          </div>
-                          <div id="contact-status" class="contact-status-msg tw-mt-4 text-center" aria-live="polite" style="display: none;"></div>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="footer-three-border tw-px-18 tw-mb-10">
-              <div class="container-fluid gx-0">
-                <div class="row">
-                  <div class="col-xl-12">
-                    <div
-                      class="footer-three-middile d-flex align-items-center justify-content-between flex-wrap tw-gap-6"
-                    >
-                      <div
-                        data-aos="fade-up"
-                        data-aos-duration="1000"
-                        data-aos-delay="200"
-                      >
-                        <h4 class="tw-text-2xl text-white tw-mb-2">
-                          Quick Links
-                        </h4>
-                        <ul class="d-flex tw-gap-2 flex-wrap mb-0 ps-0">
+                      <div class="footer-three-social tw-mt-3">
+                        <ul class="d-flex align-items-center tw-gap-2">
                           <li>
-                            <a class="tw-text-lg text-white hover-text-main-two-600" href="/work"
-                              >WORK,</a
-                            >
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://www.linkedin.com/in/wixdesignerabdulmoiz"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="LinkedIn"
+                              ><i class="ph ph-linkedin-logo"></i
+                            ></a>
                           </li>
                           <li>
-                            <a class="tw-text-lg text-white hover-text-main-two-600" href="/about" data-section="about"
-                              >ABOUT,</a
-                            >
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://www.behance.net/moizstudio"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="Behance"
+                              ><i class="ph ph-behance-logo"></i
+                            ></a>
                           </li>
                           <li>
-                            <a class="tw-text-lg text-white hover-text-main-two-600" href="/services" data-section="services"
-                              >SERVICES,</a
-                            >
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://github.com/AbdulMoiz-Studio"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="GitHub"
+                              ><i class="ph ph-github-logo"></i
+                            ></a>
                           </li>
                           <li>
-                            <a class="tw-text-lg text-white hover-text-main-two-600" href="/process" data-section="process"
-                              >Process</a
-                            >
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="WhatsApp"
+                              ><i class="ph ph-whatsapp-logo"></i
+                            ></a>
                           </li>
                         </ul>
                       </div>
-                      <div
-                        data-aos="fade-up"
-                        data-aos-duration="1000"
-                        data-aos-delay="300"
-                      >
-                        <a
-                          class="footer-three-back-to-top tw-w-170 tw-h-170 lh-1 d-inline-flex justify-content-center align-items-center bg-main-two-600 text-white tw-text-3xl rounded-circle"
-                          href="/"
-                          data-route="/"
-                          aria-label="Back to top"
-                          ><i class="ph ph-arrow-up"></i
-                        ></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-6 col-lg-6">
+                <div
+                  id="contact-form"
+                  class="footer-three-form"
+                  data-aos="fade-up"
+                  data-aos-duration="1000"
+                  data-aos-delay="300"
+                >
+                  <form action="#" id="main-contact-form" novalidate>
+                    <!-- Honeypot anti-spam field -->
+                    <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+                      <label for="contact-website">Website</label>
+                      <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div class="row">
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <input
+                            type="text"
+                            name="firstName"
+                            id="contact-first-name"
+                            class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
+                            placeholder="First Name"
+                            required
+                          />
+                        </div>
                       </div>
-                      <div
-                        class="text-lg-end"
-                        data-aos="fade-up"
-                        data-aos-duration="1000"
-                        data-aos-delay="400"
-                      >
-                        <img src="/assets/images/thumbs/final-logo-footer.png" alt="Moiz Studio Logo" style="max-width: 200px;">
-                        <p class="tw-text-base text-white-50 tw-mb-1 tw-mt-2">
-                          Abdul Moiz Wix Studio Expert Web Designer Wix Velo
-                        </p>
-                        <p class="tw-text-sm text-white-50 mb-0">
-                          &copy; 2026 Moiz Studio. All rights reserved.
-                        </p>
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <input
+                            type="email"
+                            name="email"
+                            id="contact-email"
+                            class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
+                            placeholder="Email Address"
+                            required
+                          />
+                        </div>
                       </div>
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <textarea
+                            name="message"
+                            id="contact-message"
+                            class="form-control bg-transparent shadow-none tw-h-196-px tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
+                            placeholder="Message"
+                            required
+                          ></textarea>
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="contact-button">
+                          <button
+                            class="tw-hover-btn bg-main-two-600 text-white tw-text-xl fw-bold tw-py-4 tw-px-10 d-inline-flex justify-content-center w-100 hover-text-heading hover-bg-white tw-transition-3 tw-rounded-lg text-uppercase"
+                            type="submit"
+                            id="contact-submit-btn"
+                          >
+                            send a message
+                          </button>
+                        </div>
+                        <div id="contact-status" class="contact-status-msg tw-mt-4 text-center" aria-live="polite" style="display: none;"></div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-three-border tw-px-18 tw-mb-10">
+            <div class="container-fluid gx-0">
+              <div class="row">
+                <div class="col-xl-12">
+                  <div
+                    class="footer-three-middile d-flex align-items-center justify-content-between flex-wrap tw-gap-6"
+                  >
+                    <div
+                      data-aos="fade-up"
+                      data-aos-duration="1000"
+                      data-aos-delay="200"
+                    >
+                      <h4 class="tw-text-2xl text-white tw-mb-2">
+                        Quick Links
+                      </h4>
+                      <ul class="d-flex tw-gap-2 flex-wrap mb-0 ps-0">
+                        <li>
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/work"
+                            >WORK</a
+                          >
+                        </li>
+                        <li>
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/about"
+                            >ABOUT</a
+                          >
+                        </li>
+                        <li>
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/services"
+                            >SERVICES</a
+                          >
+                        </li>
+                        <li>
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/process"
+                            >Process</a
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                    <div
+                      data-aos="fade-up"
+                      data-aos-duration="1000"
+                      data-aos-delay="300"
+                    >
+                      <a
+                        class="footer-three-back-to-top tw-w-170 tw-h-170 lh-1 d-inline-flex justify-content-center align-items-center bg-main-two-600 text-white tw-text-3xl rounded-circle"
+                        href="/"
+                        data-route="/"
+                        aria-label="Back to top"
+                        ><i class="ph ph-arrow-up"></i
+                      ></a>
+                    </div>
+                    <div
+                      class="text-lg-end"
+                      data-aos="fade-up"
+                      data-aos-duration="1000"
+                      data-aos-delay="400"
+                    >
+                      <img src="/assets/images/thumbs/final logo-footer.png" alt="Moiz Studio Logo" style="max-width: 200px;">
+                      <p class="tw-text-base text-white-50 tw-mb-1 tw-mt-2">
+                        Abdul Moiz Wix Studio Expert Web Designer Wix Velo
+                      </p>
+                      <p class="tw-text-sm text-white-50 mb-0">
+                        © 2026 Moiz Studio. All rights reserved.
+                      </p>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div>
-              <div class="container tw-container-1800-px">
-                <div class="row">
-                  <div class="col-xl-12">
-                    <div class="footer-three-bottom">
-                      <h5 class="footer-three-bottom-title text-white">
-                        Moiz Studio
-                      </h5>
-                    </div>
+          </div>
+          <div>
+            <div class="container tw-container-1800-px">
+              <div class="row">
+                <div class="col-xl-12">
+                  <div class="footer-three-bottom">
+                    <h5 class="footer-three-bottom-title text-white">
+                      Moiz Studio
+                    </h5>
                   </div>
                 </div>
               </div>
             </div>
-            <div>
-              <img
-                class="position-absolute top-0 start-0 z-n1"
-                src="/assets/images/shapes/footer-three-bg-shape.png"
-                alt="footer shape"
-              />
-            </div>
-          </footer>
+          </div>
+          <div>
+            <img
+              class="position-absolute top-0 start-0 z-n1"
+              src="/assets/images/shapes/footer-three-bg-shape.png"
+              alt="footer shape"
+            />
+          </div>
+        </section>
+        <!-- ==================== Footer Three End Here ==================== -->
           <!-- ==================== 4. Contact & Footer End ==================== -->
         </main>
 
     <!-- Pinned WhatsApp Floating Button -->
     <a
-      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project.%20Let%E2%80%99s%20connect"
+      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
       class="whatsapp-float-btn"
       target="_blank"
       rel="noopener noreferrer"

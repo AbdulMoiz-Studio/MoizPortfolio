@@ -7,8 +7,8 @@ const WORKS_DATA = {
   industryPartners: [
   {
     "id": "partner-2",
-    "name": "Nexus Data",
-    "src": "/assets/images/industries/placeholder-2.svg",
+    "name": "VanityXo",
+    "src": "/uploads/logo-on-dark-1795591998072.svg",
     "alt": "Nexus Data - Trusted Client Logo"
   },
   {
@@ -129,7 +129,7 @@ const WORKS_DATA = {
     ],
     "url": "/work/vanityxo",
     "liveUrl": "https://vanityxo.com/",
-    "featured": false,
+    "featured": true,
     "status": "published"
   }
 ]

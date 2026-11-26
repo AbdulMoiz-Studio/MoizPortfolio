@@ -18,6 +18,10 @@
     <!-- Favicon -->
     <link rel="icon" href="assets/images/thumbs/final favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/thumbs/final favicon.png" />
+    <!-- Google Fonts: Instrument Sans & Phudu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Phudu:wght@300..900&display=swap" />
     <!-- Bootstrap -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <!-- Swiper Bundle -->
@@ -28,7 +32,20 @@
     <link rel="stylesheet" href="assets/css/aos.css" />
     <!-- Main css -->
     <link rel="stylesheet" href="assets/css/main.css?v=20260917-5" />
-  </head>
+  <style id="dynamic-theme-vars">
+:root {
+  --main-two-600: #FF5A1F;
+  --main-two: 19 100% 50%;
+  --main-600: #ccff00;
+  --theme-bg: #ffffff;
+  --theme-card-bg: #f5f5f5;
+  --theme-text-heading: #09090b;
+  --theme-text-body: #3f3f46;
+  --theme-footer-bg: #09090b;
+  --theme-border: rgba(255, 255, 255, 0.12);
+}
+</style>
+</head>
 
   <body class="tw-magic-cursor">
     <!--==================== Preloader Start ====================-->
@@ -104,7 +121,7 @@
           >
             <div class="twoffcanvas__logo">
               <a class="logo-1" href="/" data-route="/">
-                <img src="assets/images/thumbs/final logo-footer.png" alt="Moiz Studio Logo" style="max-width: 230px;">
+                <img src="/assets/images/thumbs/final logo-header.png" alt="Moiz Studio Logo" style="max-width: 250px;">
               </a>
             </div>
             <div class="tw-offcanvas-2-close d-md-none text-end">
@@ -174,7 +191,7 @@
               <li>
                 <a
                   class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading bg-white hover-bg-main-two-600 hover-text-white tw-transition-3"
-                  href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                  href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
@@ -201,12 +218,9 @@
                 <li class="w-100">
                   <a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/testimonials" data-section="testimonials">Testimonials</a>
                 </li>
-                <li class="w-100">
-                  <a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/contact" data-section="contact">Contact</a>
-                </li>
-              </ul>
-            </nav>
-          </div>
+            </ul>
+          </nav>
+        </div>
         </div>
         <div
           class="tw-offcanvas-2-right right-box d-none d-md-block p-relative"
@@ -330,7 +344,7 @@
     <!-- ==================== Offcanvus Mobile Menu End Here ==================== -->
 
     <!-- ==================== Header Start Here ==================== -->
-    <header
+                                                                                                                                    <header
       class="header header-two header-three tw-transition-all tw-z-99 position-relative"
     >
       <div class="container tw-container-1800-px">
@@ -340,8 +354,7 @@
           <!-- Logo Start -->
           <div class="header-logo">
             <a href="/" data-route="/" class="link d-inline-flex align-items-center">
-              <!--<span class="fw-bold tw-text-2xl text-heading" style="line-height: 1; letter-spacing: -0.5px;">MoizStudio</span>-->
-              <img src="assets/images/thumbs/final logo-header.png" alt="Moiz Studio Logo" style="max-width: 250px;">
+              <img src="/assets/images/thumbs/final logo-header.png" alt="Moiz Studio Logo" style="max-width: 250px;">
             </a>
           </div>
           <!-- Logo End  -->
@@ -378,10 +391,9 @@
                 class="tw-offcanvas-open-btn tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center tw-transition-3 tw-rounded-md"
                 aria-label="Open navigation menu"
               >
-                <span
-                  ><img
+                <span><img
                     class="tw-transition-3"
-                    src="assets/images/icons/header-three-toggle.svg"
+                    src="/assets/images/icons/header-three-toggle.svg"
                     alt="toggle"
                 /></span>
               </button>
@@ -391,22 +403,22 @@
             <!-- Header Button Start  -->
             <div class="header-three-button d-none d-md-block">
               <a
-              class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md"
-              href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
-              target="_blank" 
-              rel="noopener noreferrer"
+                class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md"
+                href="#contact"
+                target="_blank" 
+                rel="noopener noreferrer"
               >
-              LET'S WORK TOGETHER
-              <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
+                LET&#039;S WORK TOGETHER
+                <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
               </a>
+            </div>
+            <!-- Header Button End  -->
           </div>
-          <!-- Header Button End  -->
-          </div>
-
           <!-- Header Right End  -->
         </nav>
       </div>
     </header>
+    <!-- ==================== Header End Here ==================== -->
     <!-- ==================== Header End Here ==================== -->
     <div id="smooth-wrapper">
       <div id="smooth-content">
@@ -464,7 +476,7 @@
                         </a>
                         <a
                           class="tw-hover-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-8 d-inline-block hover-text-white text-uppercase tw-rounded-lg"
-                          href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                          href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
                         >
                           LET'S WORK TOGETHER
                           <span
@@ -743,363 +755,269 @@
           </div>
         </div>
         <!-- ======================== Marquee section end =========================== -->
-        <section id="services" class="service-three-area bg-black pt-120 tw-pb-15">
+                                                                                                                                                                                                                                                                                                                                                                                <section id="services" class="service-three-area bg-black pt-120 tw-pb-15">
           <div class="container tw-container-1800-px">
             <div class="row">
               <div class="col-12">
                 <div class="service-three-wrapper">
-                  <!-- Service 1: Wix Studio Design -->
-                  <div
-                    class="service-three-single"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="200"
-                  >
-                    <div class="service-three-item">
-                      <div class="service-three-content">
-                        <div class="tw-mb-4">
-                          <span
-                            class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3"
-                            >01
-                            <img
-                              class="tw-transition-3"
-                              src="assets/images/icons/service-three-arrow.svg"
-                              alt="arrow"
-                          /></span>
-                        </div>
-                        <div>
-                          <h2
-                            class="service-three-title tw-text-10 text-white tw-mb-3"
-                          >
-                            <a href="#contact"
-                              >Wix Studio Design</a
-                            >
-                          </h2>
-                          <p class="text-neutral-400 tw-text-base tw-mb-4">
-                            Premium, responsive Wix Studio website design focused on user experience, visual quality and your business goals.
-                          </p>
-                          <div class="portfolio-list portfolio-two-list">
-                            <ul class="d-flex tw-gap-205 flex-wrap">
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Wix Studio</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Responsive Web Design</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >UI/UX Design</a
-                                >
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Service 2: Wix Website Development -->
-                  <div
-                    class="service-three-single"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="300"
-                  >
-                    <div class="service-three-item">
-                      <div class="service-three-content">
-                        <div class="tw-mb-4">
-                          <span
-                            class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3"
-                            >02
-                            <img
-                              class="tw-transition-3"
-                              src="assets/images/icons/service-three-arrow.svg"
-                              alt="arrow"
-                          /></span>
-                        </div>
-                        <div>
-                          <h2
-                            class="service-three-title tw-text-10 text-white tw-mb-3"
-                          >
-                            <a href="#contact"
-                              >Wix Website Development</a
-                            >
-                          </h2>
-                          <p class="text-neutral-400 tw-text-base tw-mb-4">
-                            Complete Wix website development with responsive layouts, CMS, dynamic content, interactions and business-focused functionality.
-                          </p>
-                          <div class="portfolio-list portfolio-two-list">
-                            <ul class="d-flex tw-gap-205 flex-wrap">
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Wix Studio Development</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >CMS & Dynamic Content</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Responsive Breakpoints</a
-                                >
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Service 3: Wix Velo & Custom Functionality -->
-                  <div
-                    class="service-three-single"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="400"
-                  >
-                    <div class="service-three-item">
-                      <div class="service-three-content">
-                        <div class="tw-mb-4">
-                          <span
-                            class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3"
-                            >03
-                            <img
-                              class="tw-transition-3"
-                              src="assets/images/icons/service-three-arrow.svg"
-                              alt="arrow"
-                          /></span>
-                        </div>
-                        <div>
-                          <h2
-                            class="service-three-title tw-text-10 text-white tw-mb-3"
-                          >
-                            <a href="#contact">Wix Velo & Custom Functionality</a>
-                          </h2>
-                          <p class="text-neutral-400 tw-text-base tw-mb-4">
-                            Build advanced Wix Velo functionality, custom features, dynamic experiences and API integrations when standard Wix features aren't enough.
-                          </p>
-                          <div class="portfolio-list portfolio-two-list">
-                            <ul class="d-flex tw-gap-205 flex-wrap">
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Wix Velo</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Custom Functionality</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >API Integrations</a
-                                >
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Service 4: UI/UX & Figma Design -->
-                  <div
-                    class="service-three-single"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="200"
-                  >
-                    <div class="service-three-item">
-                      <div class="service-three-content">
-                        <div class="tw-mb-4">
-                          <span
-                            class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3"
-                            >04
-                            <img
-                              class="tw-transition-3"
-                              src="assets/images/icons/service-three-arrow.svg"
-                              alt="arrow"
-                          /></span>
-                        </div>
-                        <div>
-                          <h2
-                            class="service-three-title tw-text-10 text-white tw-mb-3"
-                          >
-                            <a href="#contact"
-                              >UI/UX & Figma Design</a
-                            >
-                          </h2>
-                          <p class="text-neutral-400 tw-text-base tw-mb-4">
-                            User-focused UI/UX web design and high-fidelity Figma prototypes designed to improve usability, visual hierarchy and user experience.
-                          </p>
-                          <div class="portfolio-list portfolio-two-list">
-                            <ul class="d-flex tw-gap-205 flex-wrap">
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Figma to Wix</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >UI/UX Web Design</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Figma Prototyping</a
-                                >
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Service 5: Wix Website Redesign -->
-                  <div
-                    class="service-three-single"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="300"
-                  >
-                    <div class="service-three-item">
-                      <div class="service-three-content">
-                        <div class="tw-mb-4">
-                          <span
-                            class="service-three-number text-white tw-text-xl d-inline-flex align-items-start tw-gap-3 lh-1 tw-transition-3"
-                            >05
-                            <img
-                              class="tw-transition-3"
-                              src="assets/images/icons/service-three-arrow.svg"
-                              alt="arrow"
-                          /></span>
-                        </div>
-                        <div>
-                          <h2
-                            class="service-three-title tw-text-10 text-white tw-mb-3"
-                          >
-                            <a href="#contact"
-                              >Wix Website Redesign</a
-                            >
-                          </h2>
-                          <p class="text-neutral-400 tw-text-base tw-mb-4">
-                            Transform outdated Wix websites with a modern Wix website redesign focused on responsive design, improved UI/UX, performance and usability.
-                          </p>
-                          <div class="portfolio-list portfolio-two-list">
-                            <ul class="d-flex tw-gap-205 flex-wrap">
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Website Redesign</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Mobile Optimization</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Website Performance</a
-                                >
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Service 6: SEO & Website Optimization -->
-                  <div
-                    class="service-three-single"
-                    data-aos="fade-up"
-                    data-aos-duration="1000"
-                    data-aos-delay="200"
-                  >
-                    <div class="service-three-item">
-                      <div class="service-three-content">
-                        <div class="tw-mb-4">
-                          <span
-                            class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3"
-                            >06
-                            <img
-                              class="tw-transition-3"
-                              src="assets/images/icons/service-three-arrow.svg"
-                              alt="arrow"
-                          /></span>
-                        </div>
-                        <div>
-                          <h2
-                            class="service-three-title tw-text-10 text-white tw-mb-3"
-                          >
-                            <a href="#contact"
-                              >SEO & Website Optimization</a
-                            >
-                          </h2>
-                          <p class="text-neutral-400 tw-text-base tw-mb-4">
-                            Improve your website's visibility, technical health and search performance with a complete SEO approach covering on-page, off-page and technical SEO.
-                          </p>
-                          <div class="portfolio-list portfolio-two-list">
-                            <ul class="d-flex tw-gap-205 flex-wrap">
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >On-Page SEO</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Off-Page SEO</a
-                                >
-                              </li>
-                              <li>
-                                <a
-                                  class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3"
-                                  href="#contact"
-                                  >Technical SEO</a
-                                >
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  01
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="#contact">Wix Studio Design</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  Premium, responsive Wix Studio website design focused on user experience, visual quality and your business goals.
+                </p>
+                
+                
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Wix Studio</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Responsive Web Design</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">UI/UX Design</span>
+              </li>
+            
+          </ul>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  02
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="#contact">Website Development</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  Complete website development with responsive layouts, CMS, dynamic content, interactions and business-focused functionality.
+                </p>
+                
+                
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Web Development</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">CMS &amp; Dynamic Content</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Responsive Breakpoints</span>
+              </li>
+            
+          </ul>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  03
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="#contact">Wix Velo &amp; Custom Functionality</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  Build advanced Wix Velo functionality, custom features, dynamic experiences and API integrations when standard Wix features aren&#039;t enough.
+                </p>
+                
+                
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Wix Velo</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Custom Functionality</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">API Integrations</span>
+              </li>
+            
+          </ul>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  04
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="#contact">UI/UX &amp; Figma Design</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  User-focused UI/UX web design and high-fidelity Figma prototypes designed to improve usability, visual hierarchy and user experience.
+                </p>
+                
+                
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Figma to Wix</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">UI/UX Web Design</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Figma Prototyping</span>
+              </li>
+            
+          </ul>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  05
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="#contact">Wix Website Redesign</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  Transform outdated Wix websites with a modern Wix website redesign focused on responsive design, improved UI/UX, performance and usability.
+                </p>
+                
+                
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Website Redesign</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Mobile Optimization</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Website Performance</span>
+              </li>
+            
+          </ul>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  06
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="#contact">SEO &amp; Website Optimization</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  Improve your website&#039;s visibility, technical health and search performance with a complete SEO approach covering on-page, off-page and technical SEO.
+                </p>
+                
+                
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">On-Page SEO</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Off-Page SEO</span>
+              </li>
+            
+
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">Technical SEO</span>
+              </li>
+            
+          </ul>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
                 </div>
               </div>
             </div>
@@ -1415,7 +1333,7 @@
                     <div class="tw-hover-btn-wrapper d-inline-block">
                       <a
                         class="tw-btn-circle tw-hover-btn-item tw-hover-btn tw-w-160-px tw-h-160-px lh-1 d-inline-flex justify-content-center align-items-center rounded-circle position-relative overflow-hidden"
-                        href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                        href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
                       >
                         <span class="d-flex flex-column justify-content-center">
                           <span
@@ -1461,151 +1379,165 @@
                     <!-- Left Column: Steps 01, 03, 05 -->
                     <div class="process-column-left">
 
-                      <!-- Step 01: Discover -->
-                      <div class="process-card-wrap">
-                        <div class="process-card">
-                          <div class="process-step-num">01</div>
-                          <h3 class="process-step-title">DISCOVER</h3>
-                          <p class="process-step-desc">Understand your business, goals &amp; requirements.</p>
-                        </div>
-                      </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">01</div>
+          <h3 class="process-step-title">DISCOVER</h3>
+          <p class="process-step-desc">Understand your business, goals &amp; requirements.</p>
+        </div>
+      </div>
+    
 
-                      <!-- Step 03: Design -->
-                      <div class="process-card-wrap">
-                        <div class="process-card">
-                          <div class="process-step-num">03</div>
-                          <h3 class="process-step-title">DESIGN</h3>
-                          <p class="process-step-desc">Create a clean, responsive UI in Figma or Wix Studio.</p>
-                        </div>
-                      </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">03</div>
+          <h3 class="process-step-title">DESIGN</h3>
+          <p class="process-step-desc">Create a clean, responsive UI in Figma or Wix Studio.</p>
+        </div>
+      </div>
+    
 
-                      <!-- Step 05: Optimize -->
-                      <div class="process-card-wrap">
-                        <div class="process-card">
-                          <div class="process-step-num">05</div>
-                          <h3 class="process-step-title">OPTIMIZE</h3>
-                          <p class="process-step-desc">Test responsiveness, performance, usability &amp; SEO.</p>
-                        </div>
-                      </div>
-
-                    </div><!-- /process-column-left -->
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">05</div>
+          <h3 class="process-step-title">OPTIMIZE</h3>
+          <p class="process-step-desc">Test responsiveness, performance, usability &amp; SEO.</p>
+        </div>
+      </div>
+    
+</div><!-- /process-column-left -->
 
                     <!-- Right Column: Steps 02, 04, 06 -->
                     <div class="process-column-right">
 
-                      <!-- Step 02: Plan -->
-                      <div class="process-card-wrap">
-                        <div class="process-card">
-                          <div class="process-step-num">02</div>
-                          <h3 class="process-step-title">PLAN</h3>
-                          <p class="process-step-desc">Define the structure, content &amp; user flow.</p>
-                        </div>
-                      </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">02</div>
+          <h3 class="process-step-title">PLAN</h3>
+          <p class="process-step-desc">Define the structure, content &amp; user flow.</p>
+        </div>
+      </div>
+    
 
-                      <!-- Step 04: Develop -->
-                      <div class="process-card-wrap">
-                        <div class="process-card">
-                          <div class="process-step-num">04</div>
-                          <h3 class="process-step-title">DEVELOP</h3>
-                          <p class="process-step-desc">Build with Wix Studio, CMS &amp; Velo where required.</p>
-                        </div>
-                      </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">04</div>
+          <h3 class="process-step-title">DEVELOP</h3>
+          <p class="process-step-desc">Build with Wix Studio, CMS &amp; Velo where required.</p>
+        </div>
+      </div>
+    
 
-                      <!-- Step 06: Launch -->
-                      <div class="process-card-wrap">
-                        <div class="process-card">
-                          <div class="process-step-num">06</div>
-                          <h3 class="process-step-title">LAUNCH</h3>
-                          <p class="process-step-desc">Final review, fixes &amp; website launch.</p>
-                        </div>
-                      </div>
-
-                    </div><!-- /process-column-right -->
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">06</div>
+          <h3 class="process-step-title">LAUNCH</h3>
+          <p class="process-step-desc">Final review, fixes &amp; website launch.</p>
+        </div>
+      </div>
+    
+</div><!-- /process-column-right -->
 
                   </div><!-- /process-desktop-grid -->
 
                   <!-- Mobile Single Column Flow -->
                   <div class="process-mobile-flow">
 
-                    <div class="process-card-wrap">
-                      <div class="process-card">
-                        <div class="process-step-num">01</div>
-                        <h3 class="process-step-title">DISCOVER</h3>
-                        <p class="process-step-desc">Understand your business, goals &amp; requirements.</p>
-                      </div>
-                    </div>
-                    <div class="process-connector-mobile" aria-hidden="true">
-                      <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
-                        <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-                        <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
-                      </svg>
-                    </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">01</div>
+          <h3 class="process-step-title">DISCOVER</h3>
+          <p class="process-step-desc">Understand your business, goals &amp; requirements.</p>
+        </div>
+      </div>
+      
+      <div class="process-connector-mobile" aria-hidden="true">
+        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
+          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
+        </svg>
+      </div>
+    
+    
 
-                    <div class="process-card-wrap">
-                      <div class="process-card">
-                        <div class="process-step-num">02</div>
-                        <h3 class="process-step-title">PLAN</h3>
-                        <p class="process-step-desc">Define the structure, content &amp; user flow.</p>
-                      </div>
-                    </div>
-                    <div class="process-connector-mobile" aria-hidden="true">
-                      <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
-                        <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-                        <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
-                      </svg>
-                    </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">02</div>
+          <h3 class="process-step-title">PLAN</h3>
+          <p class="process-step-desc">Define the structure, content &amp; user flow.</p>
+        </div>
+      </div>
+      
+      <div class="process-connector-mobile" aria-hidden="true">
+        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
+          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
+        </svg>
+      </div>
+    
+    
 
-                    <div class="process-card-wrap">
-                      <div class="process-card">
-                        <div class="process-step-num">03</div>
-                        <h3 class="process-step-title">DESIGN</h3>
-                        <p class="process-step-desc">Create a clean, responsive UI in Figma or Wix Studio.</p>
-                      </div>
-                    </div>
-                    <div class="process-connector-mobile" aria-hidden="true">
-                      <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
-                        <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-                        <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
-                      </svg>
-                    </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">03</div>
+          <h3 class="process-step-title">DESIGN</h3>
+          <p class="process-step-desc">Create a clean, responsive UI in Figma or Wix Studio.</p>
+        </div>
+      </div>
+      
+      <div class="process-connector-mobile" aria-hidden="true">
+        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
+          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
+        </svg>
+      </div>
+    
+    
 
-                    <div class="process-card-wrap">
-                      <div class="process-card">
-                        <div class="process-step-num">04</div>
-                        <h3 class="process-step-title">DEVELOP</h3>
-                        <p class="process-step-desc">Build with Wix Studio, CMS &amp; Velo where required.</p>
-                      </div>
-                    </div>
-                    <div class="process-connector-mobile" aria-hidden="true">
-                      <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
-                        <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-                        <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
-                      </svg>
-                    </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">04</div>
+          <h3 class="process-step-title">DEVELOP</h3>
+          <p class="process-step-desc">Build with Wix Studio, CMS &amp; Velo where required.</p>
+        </div>
+      </div>
+      
+      <div class="process-connector-mobile" aria-hidden="true">
+        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
+          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
+        </svg>
+      </div>
+    
+    
 
-                    <div class="process-card-wrap">
-                      <div class="process-card">
-                        <div class="process-step-num">05</div>
-                        <h3 class="process-step-title">OPTIMIZE</h3>
-                        <p class="process-step-desc">Test responsiveness, performance, usability &amp; SEO.</p>
-                      </div>
-                    </div>
-                    <div class="process-connector-mobile" aria-hidden="true">
-                      <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
-                        <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-                        <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
-                      </svg>
-                    </div>
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">05</div>
+          <h3 class="process-step-title">OPTIMIZE</h3>
+          <p class="process-step-desc">Test responsiveness, performance, usability &amp; SEO.</p>
+        </div>
+      </div>
+      
+      <div class="process-connector-mobile" aria-hidden="true">
+        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
+          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
+        </svg>
+      </div>
+    
+    
 
-                    <div class="process-card-wrap">
-                      <div class="process-card">
-                        <div class="process-step-num">06</div>
-                        <h3 class="process-step-title">LAUNCH</h3>
-                        <p class="process-step-desc">Final review, fixes &amp; website launch.</p>
-                      </div>
-                    </div>
-
-                  </div><!-- /process-mobile-flow -->
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">06</div>
+          <h3 class="process-step-title">LAUNCH</h3>
+          <p class="process-step-desc">Final review, fixes &amp; website launch.</p>
+        </div>
+      </div>
+      
+    
+</div><!-- /process-mobile-flow -->
 
                 </div><!-- /process-flow -->
               </div>
@@ -1635,175 +1567,117 @@
                 <div class="testimonial-three-slider-wrapper position-relative z-1" data-aos="fade-up" data-aos-duration="1000">
                   <div class="swiper testimonial-three-active">
                     <div class="swiper-wrapper">
-                      <!-- Testimonial 1: Mike Nellis -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "Moiz understood exactly what I wanted and delivered a website that looks premium on every device. Really happy with the result."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">SOPHIA</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">Personal Brand</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 2: Inpro Analytics -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "Moiz delivered more than a website. The design feels like a real agency site, and the careers page works exactly the way we needed. Highly recommended."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">MANUEL WOLFSGRUBER</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">Inpro Analytics</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 3: Denver Pet Sitting Company -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "Loved it! Exactly the playful look we wanted for our business."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">OWNER</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">Denver Pet Sitting Company</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 4: VanityXo -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "We needed a lot more than a regular website: dashboards, login, sign-up, SEO, everything. Moiz handled it all professionally and delivered on time. Great experience working with him."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">FOUNDER</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">VanityXo</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 5 (Loop: Mike Nellis) -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "Moiz understood exactly what I wanted and delivered a website that looks premium on every device. Really happy with the result."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">SOPHIA</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">Personal Brand</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 6 (Loop: Inpro Analytics) -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "Moiz delivered more than a website. The design feels like a real agency site, and the careers page works exactly the way we needed. Highly recommended."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">MANUEL WOLFSGRUBER</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">Inpro Analytics</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 7 (Loop: Denver Pet Sitting Company) -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "Loved it! Exactly the playful look we wanted for our business."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">OWNER</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">Denver Pet Sitting Company</p>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- Testimonial 8 (Loop: VanityXo) -->
-                      <div class="swiper-slide">
-                        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
-                          <div class="testimonial-three-content w-100">
-                            <div class="d-flex align-items-center justify-content-between tw-mb-6">
-                              <div>
-                                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
-                              </div>
-                            </div>
-                            <div class="tw-mb-6">
-                              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
-                                "We needed a lot more than a regular website: dashboards, login, sign-up, SEO, everything. Moiz handled it all professionally and delivered on time. Great experience working with him."
-                              </p>
-                            </div>
-                          </div>
-                          <div class="tw-pt-4 border-top">
-                            <h2 class="tw-text-xl fw-medium tw-mb-1">FOUNDER</h2>
-                            <p class="tw-text-base text-neutral-600 mb-0">VanityXo</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+
+      <div class="swiper-slide">
+        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
+          <div class="testimonial-three-content w-100">
+            <div class="d-flex align-items-center justify-content-between tw-mb-6">
+              <div>
+                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
+              </div>
+            </div>
+            <div class="tw-mb-6">
+              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
+                "Great work. Highl recomended"
+              </p>
+            </div>
+          </div>
+          <div class="tw-pt-4 border-top">
+            <h2 class="tw-text-xl fw-medium tw-mb-1">Mark</h2>
+            <p class="tw-text-base text-neutral-600 mb-0">Business Owner</p>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="swiper-slide">
+        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
+          <div class="testimonial-three-content w-100">
+            <div class="d-flex align-items-center justify-content-between tw-mb-6">
+              <div>
+                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
+              </div>
+            </div>
+            <div class="tw-mb-6">
+              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
+                "Moiz understood exactly what I wanted and delivered a website that looks premium on every device. Really happy with the result."
+              </p>
+            </div>
+          </div>
+          <div class="tw-pt-4 border-top">
+            <h2 class="tw-text-xl fw-medium tw-mb-1">SOPHIA</h2>
+            <p class="tw-text-base text-neutral-600 mb-0">Personal Brand</p>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="swiper-slide">
+        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
+          <div class="testimonial-three-content w-100">
+            <div class="d-flex align-items-center justify-content-between tw-mb-6">
+              <div>
+                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
+              </div>
+            </div>
+            <div class="tw-mb-6">
+              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
+                "Moiz delivered more than a website. The design feels like a real agency site, and the careers page works exactly the way we needed. Highly recommended."
+              </p>
+            </div>
+          </div>
+          <div class="tw-pt-4 border-top">
+            <h2 class="tw-text-xl fw-medium tw-mb-1">MANUEL WOLFSGRUBER</h2>
+            <p class="tw-text-base text-neutral-600 mb-0">Inpro Analytics</p>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="swiper-slide">
+        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
+          <div class="testimonial-three-content w-100">
+            <div class="d-flex align-items-center justify-content-between tw-mb-6">
+              <div>
+                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
+              </div>
+            </div>
+            <div class="tw-mb-6">
+              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
+                "Loved it! Exactly the playful look we wanted for our business."
+              </p>
+            </div>
+          </div>
+          <div class="tw-pt-4 border-top">
+            <h2 class="tw-text-xl fw-medium tw-mb-1">OWNER</h2>
+            <p class="tw-text-base text-neutral-600 mb-0">Denver Pet Sitting Company</p>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="swiper-slide">
+        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
+          <div class="testimonial-three-content w-100">
+            <div class="d-flex align-items-center justify-content-between tw-mb-6">
+              <div>
+                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
+              </div>
+            </div>
+            <div class="tw-mb-6">
+              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
+                "We needed a lot more than a regular website: dashboards, login, sign-up, SEO, everything. Moiz handled it all professionally and delivered on time. Great experience working with him."
+              </p>
+            </div>
+          </div>
+          <div class="tw-pt-4 border-top">
+            <h2 class="tw-text-xl fw-medium tw-mb-1">FOUNDER</h2>
+            <p class="tw-text-base text-neutral-600 mb-0">VanityXo</p>
+          </div>
+        </div>
+      </div>
+    
+</div>
                   </div>
                   <!-- Navigation arrows below boxes -->
                   <div class="testimonial-three-navigation d-flex align-items-center justify-content-center tw-gap-4 tw-mt-8">
@@ -1819,7 +1693,7 @@
             </div>
           </div>
         </section>
-        <section class="brand-three-area brand-two-area pb-120 @@brandipClass">
+                                                                                                                                                                                                                                                                                                                                                                                <section class="brand-three-area brand-two-area pb-120 @@brandipClass">
           <div class="container tw-container-1800-px">
             <div class="row">
               <div class="col-xl-12">
@@ -1831,91 +1705,67 @@
               </div>
             </div>
             <div class="row gx-3 brand-expertise-row">
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="200"
-                >
-                  <img src="assets/images/thumbs/wix studio-updated.png" alt="Wix Studio Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="250"
-                >
-                  <img src="assets/images/thumbs/wix editor-updated.png" alt="Wix Editor Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="300"
-                >
-                  <img src="assets/images/thumbs/wix velo.png" alt="Wix Velo Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="350"
-                >
-                  <img src="assets/images/thumbs/figma-updated.png" alt="Figma Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="200"
-                >
-                  <img src="assets/images/thumbs/wix cms-updated.png" alt="Wix CMS Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="250"
-                >
-                  <img src="assets/images/thumbs/wix ecomm updated.png" alt="Wix e-commerce Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="300"
-                >
-                  <img src="assets/images/thumbs/wix apps logo.png" alt="Wix Apps Logo">
-                </div>
-              </div>
-              <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
-                <div
-                  class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="350"
-                >
-                  <img src="assets/images/thumbs/seo updated.png" alt="SEO Logo">
-                </div>
-              </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <img src="/assets/images/thumbs/wix studio-updated.png" alt="Wix Studio">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="250">
+            <img src="/assets/images/thumbs/wix editor-updated.png" alt="Wix Editor">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <img src="/assets/images/thumbs/wix velo.png" alt="Wix Velo">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="350">
+            <img src="/assets/images/thumbs/figma-updated.png" alt="Figma">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <img src="/assets/images/thumbs/wix cms-updated.png" alt="Wix CMS">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="250">
+            <img src="/assets/images/thumbs/wix ecomm updated.png" alt="Wix e-commerce">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <img src="/assets/images/thumbs/wix apps logo.png" alt="Wix Apps">
+          </div>
+        </div>
+      
+
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="350">
+            <img src="/assets/images/thumbs/seo updated.png" alt="SEO">
+          </div>
+        </div>
+      
             </div>
           </div>
         </section>
 
-        <section
+                                                                                                                                                                                                <section
           id="contact"
           class="footer-three-area pt-120 tw-pb-10 position-relative z-1"
         >
@@ -1935,16 +1785,16 @@
                   </div>
                   <div class="tw-mb-6">
                     <h2 class="tw-text-15 text-white tw-char-animation">
-                      LET'S BUILD SOMETHING THAT WORKS.
+                      LET&#039;S BUILD SOMETHING THAT WORKS.
                     </h2>
                   </div>
                   <p class="text-white-50 tw-text-lg tw-mb-6">
-                    Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let's discuss your requirements and find the right solution.
+                    Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let&#039;s discuss your requirements and find the right solution.
                   </p>
                   <div class="d-flex align-items-center tw-gap-4 tw-mb-8 flex-wrap">
                     <a
                       class="tw-hover-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-8 d-inline-block hover-text-heading text-uppercase tw-rounded-md"
-                      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                      href="https://api.whatsapp.com/send?phone=923098828483&amp;text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
                     >
                       START A PROJECT
                       <span class="tw-hover-btn-circle-dot bg-white"></span>
@@ -1962,7 +1812,7 @@
                     <div class="footer-three-top-thumb tw-w-160-px">
                       <img
                         class="tw-rounded-lg w-100"
-                        src="assets/images/thumbs/footer-three-thumb.jpg"
+                        src="/uploads/footer-three-thumb-1795592657230.webp"
                         alt="Abdul Moiz - Wix Studio Expert"
                       />
                     </div>
@@ -2015,7 +1865,7 @@
                           <li>
                             <a
                               class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                              href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+                              href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label="WhatsApp"
@@ -2102,7 +1952,7 @@
               <div class="row">
                 <div class="col-xl-12">
                   <div
-                    class="footer-three-middile d-flex align-items-center justify-content-between"
+                    class="footer-three-middile d-flex align-items-center justify-content-between flex-wrap tw-gap-6"
                   >
                     <div
                       data-aos="fade-up"
@@ -2112,24 +1962,24 @@
                       <h4 class="tw-text-2xl text-white tw-mb-2">
                         Quick Links
                       </h4>
-                      <ul class="d-flex tw-gap-2 flex-wrap">
+                      <ul class="d-flex tw-gap-2 flex-wrap mb-0 ps-0">
                         <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/work" data-section="work"
-                            >WORK,</a
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/work"
+                            >WORK</a
                           >
                         </li>
                         <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/about" data-section="about"
-                            >ABOUT,</a
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/about"
+                            >ABOUT</a
                           >
                         </li>
                         <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/services" data-section="services"
-                            >SERVICES,</a
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/services"
+                            >SERVICES</a
                           >
                         </li>
                         <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/process" data-section="process"
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/process"
                             >Process</a
                           >
                         </li>
@@ -2154,12 +2004,12 @@
                       data-aos-duration="1000"
                       data-aos-delay="400"
                     >
-                      <img src="assets/images/thumbs/final logo-footer.png" alt="Moiz Studio Logo" style="max-width: 200px;">
-                      <p class="tw-text-base text-white-50 tw-mb-1">
+                      <img src="/assets/images/thumbs/final logo-footer.png" alt="Moiz Studio Logo" style="max-width: 200px;">
+                      <p class="tw-text-base text-white-50 tw-mb-1 tw-mt-2">
                         Abdul Moiz Wix Studio Expert Web Designer Wix Velo
                       </p>
-                      <p class="tw-text-sm text-white-50">
-                        &copy; 2026 Moiz Studio. All rights reserved.
+                      <p class="tw-text-sm text-white-50 mb-0">
+                        © 2026 Moiz Studio. All rights reserved.
                       </p>
                     </div>
                   </div>
@@ -2183,7 +2033,7 @@
           <div>
             <img
               class="position-absolute top-0 start-0 z-n1"
-              src="assets/images/shapes/footer-three-bg-shape.png"
+              src="/assets/images/shapes/footer-three-bg-shape.png"
               alt="footer shape"
             />
           </div>
@@ -2193,7 +2043,7 @@
 
     <!-- Pinned WhatsApp Floating Button (Mobile Breakpoints) -->
     <a
-      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%E2%80%99s%20connect"
+      href="https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect"
       class="whatsapp-float-btn"
       target="_blank"
       rel="noopener noreferrer"

@@ -109,6 +109,390 @@ function getThemeCss(theme) {
 }
 
 /**
+ * Generate Header markup
+ */
+function generateHeaderHtml(header, currentPage = '/') {
+  if (!header) return '';
+  const rawLogo = header.logo || '/assets/images/thumbs/final logo-header.png';
+  const logo = rawLogo.startsWith('/') || rawLogo.startsWith('http') ? rawLogo : ('/' + rawLogo);
+  const logoAlt = header.logoAlt || 'Moiz Studio Logo';
+  const logoMaxWidth = header.logoMaxWidth || '250px';
+  const menuItems = Array.isArray(header.menuItems)
+    ? header.menuItems.filter(m => m.visible !== false).sort((a, b) => (a.order || 0) - (b.order || 0))
+    : [];
+  const cta = header.ctaButton || {};
+
+  const desktopMenuItemsHtml = menuItems.map(item => {
+    const isActive = (currentPage === item.url || (currentPage === '/work' && item.url === '/work'))
+      ? ' active-nav-link text-main-two-600'
+      : '';
+    const sectionAttr = item.section ? ` data-section="${escapeHtml(item.section)}"` : '';
+    return `                <li>
+                  <a class="fw-semibold tw-text-base text-heading hover-text-main-two-600 tw-transition-2${isActive}" href="${escapeHtml(item.url)}"${sectionAttr}>${escapeHtml(item.label)}</a>
+                </li>`;
+  }).join('\n');
+
+  const linkUrl = cta.link || '#contact';
+  const isExternal = linkUrl.startsWith('http://') || linkUrl.startsWith('https://');
+  const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+  const ctaButtonHtml = (cta.visible !== false && cta.text) ? `
+            <!-- Header Button Start  -->
+            <div class="header-three-button d-none d-md-block">
+              <a
+                class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md"
+                href="${escapeHtml(linkUrl)}"${targetAttr}
+              >
+                ${escapeHtml(cta.text)}
+                <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
+              </a>
+            </div>
+            <!-- Header Button End  -->` : '';
+
+  return `    <header
+      class="header header-two header-three tw-transition-all tw-z-99 position-relative"
+    >
+      <div class="container tw-container-1800-px">
+        <nav
+          class="d-flex align-items-center justify-content-between position-relative"
+        >
+          <!-- Logo Start -->
+          <div class="header-logo">
+            <a href="/" data-route="/" class="link d-inline-flex align-items-center">
+              <img src="${escapeHtml(logo)}" alt="${escapeHtml(logoAlt)}" style="max-width: ${escapeHtml(logoMaxWidth)};">
+            </a>
+          </div>
+          <!-- Logo End  -->
+
+          <!-- Menu Start  -->
+          <div class="header-three-menu-nav d-none d-lg-block">
+            <nav class="main-menu tw-main-menu-content">
+              <ul class="d-flex align-items-center tw-gap-8 mb-0 ps-0">
+${desktopMenuItemsHtml}
+              </ul>
+            </nav>
+          </div>
+          <!-- Menu End  -->
+
+          <!-- Header Right start -->
+          <div class="header-right d-flex align-items-center tw-gap-705">
+            <!-- Menu Button Start  -->
+            <div class="header-three-menu d-lg-none">
+              <button
+                class="tw-offcanvas-open-btn tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center tw-transition-3 tw-rounded-md"
+                aria-label="Open navigation menu"
+              >
+                <span><img
+                    class="tw-transition-3"
+                    src="/assets/images/icons/header-three-toggle.svg"
+                    alt="toggle"
+                /></span>
+              </button>
+            </div>
+            <!-- Menu Button End  -->
+${ctaButtonHtml}
+          </div>
+          <!-- Header Right End  -->
+        </nav>
+      </div>
+    </header>`;
+}
+
+function generateMobileMenuUlHtml(header, currentPage = '/') {
+  if (!header || !Array.isArray(header.menuItems)) return '';
+  const menuItems = header.menuItems.filter(m => m.visible !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+  return menuItems.map(item => {
+    const isActive = (currentPage === item.url || (currentPage === '/work' && item.url === '/work'))
+      ? ' active-nav-link text-main-two-600'
+      : '';
+    const sectionAttr = item.section ? ` data-section="${escapeHtml(item.section)}"` : '';
+    return `                <li class="w-100">
+                  <a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2${isActive}" href="${escapeHtml(item.url)}"${sectionAttr}>${escapeHtml(item.label)}</a>
+                </li>`;
+  }).join('\n');
+}
+
+function generateFooterHtml(footer, contactInfo) {
+  if (!footer) return '';
+  const whatsappUrl = (contactInfo && contactInfo.whatsappNumber)
+    ? `https://api.whatsapp.com/send?phone=${contactInfo.whatsappNumber}&text=${encodeURIComponent(contactInfo.whatsappDefaultMessage || "Hi Abdul Moiz, I'd like to discuss my project.").replace(/'/g, '%27')}`
+    : 'https://api.whatsapp.com/send?phone=923098828483&text=Hi%20Abdul%20Moiz%2C%20I%20came%20across%20your%20profile%20and%20would%20love%20to%20discuss%20my%20project.%20Let%27s%20connect';
+
+  const btn1Link = footer.btn1Link || whatsappUrl;
+  const btn2Link = footer.btn2Link || '/work';
+  const quickLinks = Array.isArray(footer.quickLinks)
+    ? [...footer.quickLinks].sort((a, b) => (a.order || 0) - (b.order || 0))
+    : [];
+
+  const quickLinksHtml = quickLinks.map(l => `                        <li>
+                          <a class="tw-text-lg text-white hover-text-main-two-600" href="${escapeHtml(l.url)}"
+                            >${escapeHtml(l.label)}</a
+                          >
+                        </li>`).join('\n');
+
+  const rawThumb = footer.profileThumb || 'assets/images/thumbs/footer-three-thumb.jpg';
+  const profileThumb = rawThumb.startsWith('/') || rawThumb.startsWith('http') ? rawThumb : ('/' + rawThumb);
+  const rawLogo = footer.logo || 'assets/images/thumbs/final logo-footer.png';
+  const footerLogo = rawLogo.startsWith('/') || rawLogo.startsWith('http') ? rawLogo : ('/' + rawLogo);
+  const footerLogoWidth = footer.logoMaxWidth || '200px';
+
+  return `        <section
+          id="contact"
+          class="footer-three-area pt-120 tw-pb-10 position-relative z-1"
+        >
+          <div class="container tw-container-1800-px">
+            <div class="row justify-content-between pb-120">
+              <div class="col-xl-5 col-lg-6">
+                <div
+                  class="footer-three-top-left tw-me-25"
+                  data-aos="fade-up"
+                  data-aos-duration="1000"
+                  data-aos-delay="200"
+                >
+                  <div class="tw-mb-3">
+                    <span class="text-main-two-600 text-uppercase fw-bold tw-text-sm tw-letter-spacing-2">
+                      ${escapeHtml(footer.tagline || 'HAVE A WEBSITE PROJECT IN MIND?')}
+                    </span>
+                  </div>
+                  <div class="tw-mb-6">
+                    <h2 class="tw-text-15 text-white tw-char-animation">
+                      ${escapeHtml(footer.heading || "LET'S BUILD SOMETHING THAT WORKS.")}
+                    </h2>
+                  </div>
+                  <p class="text-white-50 tw-text-lg tw-mb-6">
+                    ${escapeHtml(footer.description || '')}
+                  </p>
+                  <div class="d-flex align-items-center tw-gap-4 tw-mb-8 flex-wrap">
+                    <a
+                      class="tw-hover-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-8 d-inline-block hover-text-heading text-uppercase tw-rounded-md"
+                      href="${escapeHtml(btn1Link)}"
+                    >
+                      ${escapeHtml(footer.btn1Text || 'START A PROJECT')}
+                      <span class="tw-hover-btn-circle-dot bg-white"></span>
+                    </a>
+                    <a
+                      class="tw-hover-btn border border-white-50 text-white fw-semibold tw-py-4 tw-px-8 d-inline-block hover-bg-white hover-text-heading text-uppercase tw-rounded-md tw-transition-3"
+                      href="${escapeHtml(btn2Link)}"
+                    >
+                      ${escapeHtml(footer.btn2Text || 'VIEW MY WORK')}
+                    </a>
+                  </div>
+                  <div
+                    class="footer-three-top-info tw-p-705 tw-rounded-lg d-flex tw-gap-6"
+                  >
+                    <div class="footer-three-top-thumb tw-w-160-px">
+                      <img
+                        class="tw-rounded-lg w-100"
+                        src="${escapeHtml(profileThumb)}"
+                        alt="${escapeHtml(footer.profileName || 'Abdul Moiz')} - Wix Studio Expert"
+                      />
+                    </div>
+                    <div
+                      class="footer-three-top-content d-flex justify-content-between flex-column"
+                    >
+                      <div>
+                        <h3 class="tw-text-xl text-white tw-mb-1">
+                          ${escapeHtml(footer.profileName || 'Abdul Moiz')}
+                        </h3>
+                        <p class="text-main-two-600 fw-semibold tw-text-sm tw-mb-2">
+                          ${escapeHtml(footer.profileTitle || '')}
+                        </p>
+                        <p class="text-white-50 tw-text-sm">
+                          ${escapeHtml(footer.profileBio || '')}
+                        </p>
+                      </div>
+                      <div class="footer-three-social tw-mt-3">
+                        <ul class="d-flex align-items-center tw-gap-2">
+                          <li>
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://www.linkedin.com/in/wixdesignerabdulmoiz"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="LinkedIn"
+                              ><i class="ph ph-linkedin-logo"></i
+                            ></a>
+                          </li>
+                          <li>
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://www.behance.net/moizstudio"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="Behance"
+                              ><i class="ph ph-behance-logo"></i
+                            ></a>
+                          </li>
+                          <li>
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="https://github.com/AbdulMoiz-Studio"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="GitHub"
+                              ><i class="ph ph-github-logo"></i
+                            ></a>
+                          </li>
+                          <li>
+                            <a
+                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
+                              href="${whatsappUrl}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="WhatsApp"
+                              ><i class="ph ph-whatsapp-logo"></i
+                            ></a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-xl-6 col-lg-6">
+                <div
+                  id="contact-form"
+                  class="footer-three-form"
+                  data-aos="fade-up"
+                  data-aos-duration="1000"
+                  data-aos-delay="300"
+                >
+                  <form action="#" id="main-contact-form" novalidate>
+                    <!-- Honeypot anti-spam field -->
+                    <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+                      <label for="contact-website">Website</label>
+                      <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off" />
+                    </div>
+
+                    <div class="row">
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <input
+                            type="text"
+                            name="firstName"
+                            id="contact-first-name"
+                            class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
+                            placeholder="First Name"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <input
+                            type="email"
+                            name="email"
+                            id="contact-email"
+                            class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
+                            placeholder="Email Address"
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="position-relative tw-mb-7">
+                          <textarea
+                            name="message"
+                            id="contact-message"
+                            class="form-control bg-transparent shadow-none tw-h-196-px tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
+                            placeholder="Message"
+                            required
+                          ></textarea>
+                        </div>
+                      </div>
+                      <div class="col-xl-12">
+                        <div class="contact-button">
+                          <button
+                            class="tw-hover-btn bg-main-two-600 text-white tw-text-xl fw-bold tw-py-4 tw-px-10 d-inline-flex justify-content-center w-100 hover-text-heading hover-bg-white tw-transition-3 tw-rounded-lg text-uppercase"
+                            type="submit"
+                            id="contact-submit-btn"
+                          >
+                            send a message
+                          </button>
+                        </div>
+                        <div id="contact-status" class="contact-status-msg tw-mt-4 text-center" aria-live="polite" style="display: none;"></div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-three-border tw-px-18 tw-mb-10">
+            <div class="container-fluid gx-0">
+              <div class="row">
+                <div class="col-xl-12">
+                  <div
+                    class="footer-three-middile d-flex align-items-center justify-content-between flex-wrap tw-gap-6"
+                  >
+                    <div
+                      data-aos="fade-up"
+                      data-aos-duration="1000"
+                      data-aos-delay="200"
+                    >
+                      <h4 class="tw-text-2xl text-white tw-mb-2">
+                        Quick Links
+                      </h4>
+                      <ul class="d-flex tw-gap-2 flex-wrap mb-0 ps-0">
+${quickLinksHtml}
+                      </ul>
+                    </div>
+                    <div
+                      data-aos="fade-up"
+                      data-aos-duration="1000"
+                      data-aos-delay="300"
+                    >
+                      <a
+                        class="footer-three-back-to-top tw-w-170 tw-h-170 lh-1 d-inline-flex justify-content-center align-items-center bg-main-two-600 text-white tw-text-3xl rounded-circle"
+                        href="/"
+                        data-route="/"
+                        aria-label="Back to top"
+                        ><i class="ph ph-arrow-up"></i
+                      ></a>
+                    </div>
+                    <div
+                      class="text-lg-end"
+                      data-aos="fade-up"
+                      data-aos-duration="1000"
+                      data-aos-delay="400"
+                    >
+                      <img src="${escapeHtml(footerLogo)}" alt="Moiz Studio Logo" style="max-width: ${escapeHtml(footerLogoWidth)};">
+                      <p class="tw-text-base text-white-50 tw-mb-1 tw-mt-2">
+                        ${escapeHtml(footer.subText || '')}
+                      </p>
+                      <p class="tw-text-sm text-white-50 mb-0">
+                        ${escapeHtml(footer.copyrightText || '© 2026 Moiz Studio. All rights reserved.')}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="container tw-container-1800-px">
+              <div class="row">
+                <div class="col-xl-12">
+                  <div class="footer-three-bottom">
+                    <h5 class="footer-three-bottom-title text-white">
+                      ${escapeHtml(footer.bottomBrandTitle || 'Moiz Studio')}
+                    </h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img
+              class="position-absolute top-0 start-0 z-n1"
+              src="/assets/images/shapes/footer-three-bg-shape.png"
+              alt="footer shape"
+            />
+          </div>
+        </section>`;
+}
+
+/**
  * Update works-data.js file in assets/js
  */
 function renderWorksDataJs(content) {
@@ -249,7 +633,7 @@ function renderCaseStudyPage(project, allProjects, content) {
 
   const themeTag = getThemeCss(content.theme);
   const social = content.contactInfo.socialLinks || [];
-  const whatsappUrl = `https://api.whatsapp.com/send?phone=${content.contactInfo.whatsappNumber}&text=${encodeURIComponent(content.contactInfo.whatsappDefaultMessage)}`;
+  const whatsappUrl = `https://api.whatsapp.com/send?phone=${content.contactInfo.whatsappNumber}&text=${encodeURIComponent(content.contactInfo.whatsappDefaultMessage || "Hi Abdul Moiz, I'd like to discuss my project.").replace(/'/g, '%27')}`;
 
   // Gallery items markup
   let gallerySlides = '';
@@ -335,6 +719,11 @@ function renderCaseStudyPage(project, allProjects, content) {
     <link rel="icon" href="${content.settings.favicon}" type="image/png" />
     <link rel="apple-touch-icon" href="${content.settings.favicon}" />
 
+    <!-- Google Fonts: Instrument Sans & Phudu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Phudu:wght@300..900&display=swap" />
+
     <!-- CSS files -->
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css" />
@@ -358,7 +747,7 @@ function renderCaseStudyPage(project, allProjects, content) {
           <div class="tw-offcanvas-2-left-wrap d-flex justify-content-between align-items-center">
             <div class="twoffcanvas__logo">
               <a class="logo-1" href="/" data-route="/">
-                <img src="${content.settings.footerLogo}" alt="${escapeHtml(content.settings.siteTitle)}" style="max-width: 230px;">
+                <img src="${(content.header?.logo || content.settings.headerLogo || '/assets/images/thumbs/final logo-header.png')}" alt="${escapeHtml(content.header?.logoAlt || content.settings.siteTitle)}" style="max-width: ${escapeHtml(content.header?.logoMaxWidth || '230px')};">
               </a>
             </div>
             <div class="tw-offcanvas-2-close d-md-none text-end">
@@ -384,12 +773,7 @@ function renderCaseStudyPage(project, allProjects, content) {
           <div class="tw-main-menu-mobile menu-hover-active">
             <nav class="main-menu">
               <ul class="d-flex flex-column align-items-start tw-gap-4 mb-0 ps-0">
-                <li class="w-100"><a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/about">About</a></li>
-                <li class="w-100"><a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/services">Services</a></li>
-                <li class="w-100"><a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2 active-nav-link text-main-two-600" href="/work">Work</a></li>
-                <li class="w-100"><a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/process">Process</a></li>
-                <li class="w-100"><a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/testimonials">Testimonials</a></li>
-                <li class="w-100"><a class="fw-semibold tw-text-2xl text-white hover-text-main-two-600 tw-transition-2 d-block py-2" href="/contact">Contact</a></li>
+${generateMobileMenuUlHtml(content.header, '/work')}
               </ul>
             </nav>
           </div>
@@ -414,78 +798,7 @@ function renderCaseStudyPage(project, allProjects, content) {
       </div>
     </div>
 
-    <!-- ==================== Header Start Here ==================== -->
-    <header
-      class="header header-two header-three tw-transition-all tw-z-99 position-relative"
-    >
-      <div class="container tw-container-1800-px">
-        <nav
-          class="d-flex align-items-center justify-content-between position-relative"
-        >
-          <!-- Logo Start -->
-          <div class="header-logo">
-            <a href="/" data-route="/" class="link d-inline-flex align-items-center">
-              <img src="/${(content.settings.headerLogo || 'assets/images/thumbs/final logo-header.png').replace(/^\/+/, '')}" alt="Moiz Studio Logo" style="max-width: 250px;">
-            </a>
-          </div>
-          <!-- Logo End  -->
-
-          <!-- Menu Start  -->
-          <div class="header-three-menu-nav d-none d-lg-block">
-            <nav class="main-menu tw-main-menu-content">
-              <ul class="d-flex align-items-center tw-gap-8 mb-0 ps-0">
-                <li>
-                  <a class="fw-semibold tw-text-base text-heading hover-text-main-two-600 tw-transition-2" href="/about" data-section="about">About</a>
-                </li>
-                <li>
-                  <a class="fw-semibold tw-text-base text-heading hover-text-main-two-600 tw-transition-2" href="/services" data-section="services">Services</a>
-                </li>
-                <li>
-                  <a class="fw-semibold tw-text-base text-heading hover-text-main-two-600 tw-transition-2 active-nav-link text-main-two-600" href="/work">Work</a>
-                </li>
-                <li>
-                  <a class="fw-semibold tw-text-base text-heading hover-text-main-two-600 tw-transition-2" href="/process" data-section="process">Process</a>
-                </li>
-                <li>
-                  <a class="fw-semibold tw-text-base text-heading hover-text-main-two-600 tw-transition-2" href="/testimonials" data-section="testimonials">Testimonials</a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-          <!-- Menu End  -->
-
-          <!-- Header Right start -->
-          <div class="header-right d-flex align-items-center tw-gap-705">
-            <!-- Menu Button Start  -->
-            <div class="header-three-menu d-lg-none">
-              <button
-                class="tw-offcanvas-open-btn tw-w-13 tw-h-13 lh-1 d-inline-flex justify-content-center align-items-center tw-transition-3 tw-rounded-md"
-                aria-label="Open navigation menu"
-              >
-                <span><img class="tw-transition-3" src="/assets/images/icons/header-three-toggle.svg" alt="toggle" /></span>
-              </button>
-            </div>
-            <!-- Menu Button End  -->
-
-            <!-- Header Button Start  -->
-            <div class="header-three-button d-none d-md-block">
-              <a
-                class="tw-hover-btn bg-black text-white fw-bold tw-py-4 tw-px-10 d-inline-block hover-text-white text-uppercase tw-rounded-md"
-                href="${whatsappUrl}"
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                LET'S WORK TOGETHER
-                <span class="tw-hover-btn-circle-dot bg-main-two-600"></span>
-              </a>
-            </div>
-            <!-- Header Button End  -->
-          </div>
-          <!-- Header Right End  -->
-        </nav>
-      </div>
-    </header>
-    <!-- ==================== Header End Here ==================== -->
+${generateHeaderHtml(content.header, '/work')}
 
     <div id="smooth-wrapper">
       <div id="smooth-content">
@@ -642,283 +955,7 @@ function renderCaseStudyPage(project, allProjects, content) {
           </section>
         </main>
 
-        <!-- ==================== Footer Three Start Here ==================== -->
-        <section
-          id="contact"
-          class="footer-three-area pt-120 tw-pb-10 position-relative z-1"
-        >
-          <div class="container tw-container-1800-px">
-            <div class="row justify-content-between pb-120">
-              <div class="col-xl-5 col-lg-6">
-                <div
-                  class="footer-three-top-left tw-me-25"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="200"
-                >
-                  <div class="tw-mb-3">
-                    <span class="text-main-two-600 text-uppercase fw-bold tw-text-sm tw-letter-spacing-2">
-                      ${escapeHtml(content.home.ctaSection.tagline || 'HAVE A WEBSITE PROJECT IN MIND?')}
-                    </span>
-                  </div>
-                  <div class="tw-mb-6">
-                    <h2 class="tw-text-15 text-white tw-char-animation">
-                      ${escapeHtml(content.home.ctaSection.heading || "LET'S BUILD SOMETHING THAT WORKS.")}
-                    </h2>
-                  </div>
-                  <p class="text-white-50 tw-text-lg tw-mb-6">
-                    ${escapeHtml(content.home.ctaSection.description || "Whether you need a new Wix Studio website, a complete Wix redesign, custom functionality or a more professional online presence, let's discuss your requirements and find the right solution.")}
-                  </p>
-                  <div class="d-flex align-items-center tw-gap-4 tw-mb-8 flex-wrap">
-                    <a
-                      class="tw-hover-btn bg-main-two-600 text-white fw-bold tw-py-4 tw-px-8 d-inline-block hover-text-heading text-uppercase tw-rounded-md"
-                      href="${whatsappUrl}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      ${escapeHtml(content.home.ctaSection.btn1Text || 'START A PROJECT')}
-                      <span class="tw-hover-btn-circle-dot bg-white"></span>
-                    </a>
-                    <a
-                      class="tw-hover-btn border border-white-50 text-white fw-semibold tw-py-4 tw-px-8 d-inline-block hover-bg-white hover-text-heading text-uppercase tw-rounded-md tw-transition-3"
-                      href="/work"
-                    >
-                      ${escapeHtml(content.home.ctaSection.btn2Text || 'VIEW MY WORK')}
-                    </a>
-                  </div>
-                  <div
-                    class="footer-three-top-info tw-p-705 tw-rounded-lg d-flex tw-gap-6"
-                  >
-                    <div class="footer-three-top-thumb tw-w-160-px">
-                      <img
-                        class="tw-rounded-lg w-100"
-                        src="/${(content.home.ctaSection.profileThumb || 'assets/images/thumbs/footer-three-thumb.jpg').replace(/^\/+/, '')}"
-                        alt="Abdul Moiz - Wix Studio Expert"
-                      />
-                    </div>
-                    <div
-                      class="footer-three-top-content d-flex justify-content-between flex-column"
-                    >
-                      <div>
-                        <h3 class="tw-text-xl text-white tw-mb-1">
-                          ${escapeHtml(content.home.ctaSection.profileName || 'Abdul Moiz')}
-                        </h3>
-                        <p class="text-main-two-600 fw-semibold tw-text-sm tw-mb-2">
-                          ${escapeHtml(content.home.ctaSection.profileTitle || 'Wix Studio Expert Web Designer Wix Velo')}
-                        </p>
-                        <p class="text-white-50 tw-text-sm">
-                          ${escapeHtml(content.home.ctaSection.profileBio || 'I design premium, responsive and functional websites for startups and businesses using Wix Studio, Wix Editor, Figma and Wix Velo.')}
-                        </p>
-                      </div>
-                      <div class="footer-three-social tw-mt-3">
-                        <ul class="d-flex align-items-center tw-gap-2">
-                          <li>
-                            <a
-                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                              href="https://www.linkedin.com/in/wixdesignerabdulmoiz"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="LinkedIn"
-                              ><i class="ph ph-linkedin-logo"></i
-                            ></a>
-                          </li>
-                          <li>
-                            <a
-                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                              href="https://www.behance.net/moizstudio"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="Behance"
-                              ><i class="ph ph-behance-logo"></i
-                            ></a>
-                          </li>
-                          <li>
-                            <a
-                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                              href="https://github.com/AbdulMoiz-Studio"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="GitHub"
-                              ><i class="ph ph-github-logo"></i
-                            ></a>
-                          </li>
-                          <li>
-                            <a
-                              class="tw-w-11 tw-h-101 lh-1 d-inline-flex align-items-center justify-content-center tw-rounded-lg tw-text-xl text-heading hover-bg-main-two-600 hover-text-white tw-transition-3"
-                              href="${whatsappUrl}"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label="WhatsApp"
-                              ><i class="ph ph-whatsapp-logo"></i
-                            ></a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-xl-6 col-lg-6">
-                <div
-                  id="contact-form"
-                  class="footer-three-form"
-                  data-aos="fade-up"
-                  data-aos-duration="1000"
-                  data-aos-delay="300"
-                >
-                  <form action="#" id="main-contact-form" novalidate>
-                    <!-- Honeypot anti-spam field -->
-                    <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
-                      <label for="contact-website">Website</label>
-                      <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off" />
-                    </div>
-
-                    <div class="row">
-                      <div class="col-xl-12">
-                        <div class="position-relative tw-mb-7">
-                          <input
-                            type="text"
-                            name="firstName"
-                            id="contact-first-name"
-                            class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                            placeholder="First Name"
-                            required
-                          />
-                        </div>
-                      </div>
-                      <div class="col-xl-12">
-                        <div class="position-relative tw-mb-7">
-                          <input
-                            type="email"
-                            name="email"
-                            id="contact-email"
-                            class="form-control bg-transparent shadow-none tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 tw-h-18 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                            placeholder="Email Address"
-                            required
-                          />
-                        </div>
-                      </div>
-                      <div class="col-xl-12">
-                        <div class="position-relative tw-mb-7">
-                          <textarea
-                            name="message"
-                            id="contact-message"
-                            class="form-control bg-transparent shadow-none tw-h-196-px tw-rounded-lg text-white tw-ps-7 tw-pe-13 tw-placeholder-text-neutral-100 focus-border-main-two-600 focus-tw-placeholder-text-hidden tw-placeholder-transition-2"
-                            placeholder="Message"
-                            required
-                          ></textarea>
-                        </div>
-                      </div>
-                      <div class="col-xl-12">
-                        <div class="contact-button">
-                          <button
-                            class="tw-hover-btn bg-main-two-600 text-white tw-text-xl fw-bold tw-py-4 tw-px-10 d-inline-flex justify-content-center w-100 hover-text-heading hover-bg-white tw-transition-3 tw-rounded-lg text-uppercase"
-                            type="submit"
-                            id="contact-submit-btn"
-                          >
-                            send a message
-                          </button>
-                        </div>
-                        <div id="contact-status" class="contact-status-msg tw-mt-4 text-center" aria-live="polite" style="display: none;"></div>
-                      </div>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="footer-three-border tw-px-18 tw-mb-10">
-            <div class="container-fluid gx-0">
-              <div class="row">
-                <div class="col-xl-12">
-                  <div
-                    class="footer-three-middile d-flex align-items-center justify-content-between"
-                  >
-                    <div
-                      data-aos="fade-up"
-                      data-aos-duration="1000"
-                      data-aos-delay="200"
-                    >
-                      <h4 class="tw-text-2xl text-white tw-mb-2">
-                        Quick Links
-                      </h4>
-                      <ul class="d-flex tw-gap-2 flex-wrap">
-                        <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/work" data-section="work"
-                            >WORK,</a
-                          >
-                        </li>
-                        <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/about" data-section="about"
-                            >ABOUT,</a
-                          >
-                        </li>
-                        <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/services" data-section="services"
-                            >SERVICES,</a
-                          >
-                        </li>
-                        <li>
-                          <a class="tw-text-lg text-white hover-text-main-two-600" href="/process" data-section="process"
-                            >Process</a
-                          >
-                        </li>
-                      </ul>
-                    </div>
-                    <div
-                      data-aos="fade-up"
-                      data-aos-duration="1000"
-                      data-aos-delay="300"
-                    >
-                      <a
-                        class="footer-three-back-to-top tw-w-170 tw-h-170 lh-1 d-inline-flex justify-content-center align-items-center bg-main-two-600 text-white tw-text-3xl rounded-circle"
-                        href="/"
-                        data-route="/"
-                        aria-label="Back to top"
-                        ><i class="ph ph-arrow-up"></i
-                      ></a>
-                    </div>
-                    <div
-                      class="text-lg-end"
-                      data-aos="fade-up"
-                      data-aos-duration="1000"
-                      data-aos-delay="400"
-                    >
-                      <img src="/${(content.settings.footerLogo || 'assets/images/thumbs/final logo-footer.png').replace(/^\/+/, '')}" alt="Moiz Studio Logo" style="max-width: 200px;">
-                      <p class="tw-text-base text-white-50 tw-mb-1">
-                        Abdul Moiz Wix Studio Expert Web Designer Wix Velo
-                      </p>
-                      <p class="tw-text-sm text-white-50">
-                        &copy; ${content.settings.copyrightYear || '2026'} Moiz Studio. All rights reserved.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="container tw-container-1800-px">
-              <div class="row">
-                <div class="col-xl-12">
-                  <div class="footer-three-bottom">
-                    <h5 class="footer-three-bottom-title text-white">
-                      Moiz Studio
-                    </h5>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <img
-              class="position-absolute top-0 start-0 z-n1"
-              src="/assets/images/shapes/footer-three-bg-shape.png"
-              alt="footer shape"
-            />
-          </div>
-        </section>
-        <!-- ==================== Footer Three End Here ==================== -->
+${generateFooterHtml(content.footer, content.contactInfo)}
       </div>
     </div>
 
@@ -974,6 +1011,8 @@ function renderCaseStudyPage(project, allProjects, content) {
     <script src="/assets/js/tw-cursor.js"></script>
     <!-- contact form automation js -->
     <script src="/assets/js/contact.js"></script>
+    <!-- dynamic cms runtime sync -->
+    <script src="/assets/js/cms-sync.js"></script>
   </body>
 </html>`;
 
@@ -1022,14 +1061,366 @@ function renderAll(content) {
       }
     }
 
-    console.log('[Renderer] Synchronized case study pages, works-data.js, and sitemap.xml successfully.');
+    renderIndexHtml(content);
+    renderWorkHtml(content);
+    console.log('[Renderer] Synchronized case study pages, index.html, work.html, works-data.js, and sitemap.xml successfully.');
   } catch (err) {
     console.error('[Renderer Error]', err);
     throw err;
   }
 }
 
+
+/**
+ * Synchronize index.html directly on disk
+ */
+function renderIndexHtml(content) {
+  const filePath = path.join(ROOT_DIR, 'index.html');
+  if (!fs.existsSync(filePath)) return;
+  let html = fs.readFileSync(filePath, 'utf8');
+
+  // 1. Services
+  if (Array.isArray(content.services) && content.services.length) {
+    const sortedServices = [...content.services].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const servicesInnerHtml = sortedServices.map((s, idx) => {
+      const num = s.number || String(idx + 1).padStart(2, '0');
+      const delay = 200 + ((idx % 4) * 100);
+      const link = s.link || '#contact';
+      const priceHtml = (s.showPrice && s.price) ? `
+        <div class="tw-mb-3">
+          <span class="tw-text-sm text-neutral-400">${escapeHtml(s.priceStartingFrom || 'Starting from')} </span>
+          <span class="tw-text-lg fw-bold text-main-two-600">${escapeHtml(s.price)}</span>
+        </div>` : '';
+
+      const bulletsHtml = (Array.isArray(s.bullets) && s.bullets.length) ? `
+        <div class="portfolio-list portfolio-two-list">
+          <ul class="d-flex tw-gap-205 flex-wrap">
+            ${s.bullets.map(b => `
+              <li>
+                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">${escapeHtml(b)}</span>
+              </li>
+            `).join('\n')}
+          </ul>
+        </div>` : '';
+
+      return `
+        <div class="service-three-single" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="${delay}">
+          <div class="service-three-item">
+            <div class="service-three-content">
+              <div class="tw-mb-4">
+                <span class="service-three-number text-white tw-text-xl d-inline-flex align-items-center tw-gap-3 lh-1 tw-transition-3">
+                  ${escapeHtml(num)}
+                  <img class="tw-transition-3" src="assets/images/icons/service-three-arrow.svg" alt="arrow" />
+                </span>
+              </div>
+              <div>
+                <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
+                  <a href="${link}">${escapeHtml(s.title)}</a>
+                </h2>
+                <p class="text-neutral-400 tw-text-base tw-mb-4">
+                  ${escapeHtml(s.description)}
+                </p>
+                ${priceHtml}
+                ${bulletsHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('\n');
+
+    const servicesSectionHtml = `        <section id="services" class="service-three-area bg-black pt-120 tw-pb-15">
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-12">
+                <div class="service-three-wrapper">
+${servicesInnerHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>`;
+
+    html = html.replace(/<section id="services"[\s\S]*?<\/section>/, servicesSectionHtml);
+  }
+
+  // 2. Testimonials
+  if (Array.isArray(content.testimonials) && content.testimonials.length) {
+    const visible = content.testimonials
+      .filter(t => t.visible !== false)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+    let renderList = [...visible];
+    if (renderList.length > 0 && renderList.length < 4) {
+      while (renderList.length < 6) {
+        renderList = renderList.concat(visible);
+      }
+    }
+
+    const testimonialsInnerHtml = renderList.map(t => `
+      <div class="swiper-slide">
+        <div class="testimonial-three-wrapper tw-rounded-lg h-100 p-4 d-flex flex-column justify-content-between">
+          <div class="testimonial-three-content w-100">
+            <div class="d-flex align-items-center justify-content-between tw-mb-6">
+              <div>
+                <span><img src="assets/images/icons/testimonial-three-icon.svg" alt="icon" /></span>
+              </div>
+            </div>
+            <div class="tw-mb-6">
+              <p class="testimonial-three-paragraph text-heading tw-text-lg fw-medium">
+                "${escapeHtml(t.quote)}"
+              </p>
+            </div>
+          </div>
+          <div class="tw-pt-4 border-top">
+            <h2 class="tw-text-xl fw-medium tw-mb-1">${escapeHtml(t.author || t.person || '')}</h2>
+            <p class="tw-text-base text-neutral-600 mb-0">${escapeHtml(t.role || t.company || t.subLabel || '')}</p>
+          </div>
+        </div>
+      </div>
+    `).join('\n');
+
+    html = html.replace(
+      /(<div class="swiper testimonial-three-active">\s*<div class="swiper-wrapper">)[\s\S]*?(<\/div>\s*<\/div>\s*<!-- Navigation arrows below boxes -->)/,
+      `$1\n${testimonialsInnerHtml}\n$2`
+    );
+  }
+
+  // 3. Platforms
+  if (Array.isArray(content.platforms) && content.platforms.length) {
+    const sortedPlatforms = [...content.platforms].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const platformsInnerHtml = sortedPlatforms.map((p, idx) => {
+      const delay = 200 + ((idx % 4) * 50);
+      const rawImg = p.src || p.logoUrl || p.image || p.logo || '';
+      const imgUrl = rawImg ? (rawImg.startsWith('/') || rawImg.startsWith('http') ? rawImg : ('/' + rawImg)) : '';
+      const name = p.name || p.alt || 'Platform Logo';
+      const contentImg = `<img src="${imgUrl}" alt="${escapeHtml(name)}">`;
+      const inner = p.link ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer">${contentImg}</a>` : contentImg;
+      return `
+        <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+          <div class="brand-item brand-three-item position-relative z-1 tw-mb-1 d-flex align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="${delay}">
+            ${inner}
+          </div>
+        </div>
+      `;
+    }).join('\n');
+
+    const platformsSectionHtml = `        <section class="brand-three-area brand-two-area pb-120 @@brandipClass">
+          <div class="container tw-container-1800-px">
+            <div class="row">
+              <div class="col-xl-12">
+                <div class="text-center tw-mb-15">
+                  <h2 class="brand-three-title tw-text-xl tw-char-animation">
+                    PLATFORMS & CORE EXPERTISE
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <div class="row gx-3 brand-expertise-row">
+${platformsInnerHtml}
+            </div>
+          </div>
+        </section>`;
+
+    html = html.replace(/<section class="brand-three-area[\s\S]*?<\/section>/, platformsSectionHtml);
+  }
+
+  // 4. Process Steps
+  if (Array.isArray(content.processSteps) && content.processSteps.length) {
+    const sortedSteps = [...content.processSteps].sort((a, b) => (a.order || 0) - (b.order || 0));
+    const leftSteps = sortedSteps.filter((_, idx) => idx % 2 === 0);
+    const rightSteps = sortedSteps.filter((_, idx) => idx % 2 === 1);
+
+    const renderCard = (st, idx) => `
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">${escapeHtml(st.num || st.stepNumber || String(idx + 1).padStart(2, '0'))}</div>
+          <h3 class="process-step-title">${escapeHtml(st.title)}</h3>
+          <p class="process-step-desc">${escapeHtml(st.desc || st.description || '')}</p>
+        </div>
+      </div>
+    `;
+
+    const leftHtml = leftSteps.map((st, i) => renderCard(st, i * 2)).join('\n');
+    const rightHtml = rightSteps.map((st, i) => renderCard(st, (i * 2) + 1)).join('\n');
+
+    html = html.replace(/(<div class="process-column-left">)[\s\S]*?(<\/div><!-- \/process-column-left -->)/, `$1\n${leftHtml}\n$2`);
+    html = html.replace(/(<div class="process-column-right">)[\s\S]*?(<\/div><!-- \/process-column-right -->)/, `$1\n${rightHtml}\n$2`);
+
+    const mobileConnector = `
+      <div class="process-connector-mobile" aria-hidden="true">
+        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
+          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
+        </svg>
+      </div>
+    `;
+
+    const mobileHtml = sortedSteps.map((st, idx) => `
+      <div class="process-card-wrap">
+        <div class="process-card">
+          <div class="process-step-num">${escapeHtml(st.num || st.stepNumber || String(idx + 1).padStart(2, '0'))}</div>
+          <h3 class="process-step-title">${escapeHtml(st.title)}</h3>
+          <p class="process-step-desc">${escapeHtml(st.desc || st.description || '')}</p>
+        </div>
+      </div>
+      ${idx < sortedSteps.length - 1 ? mobileConnector : ''}
+    `).join('\n');
+
+    html = html.replace(/(<div class="process-mobile-flow">)[\s\S]*?(<\/div><!-- \/process-mobile-flow -->)/, `$1\n${mobileHtml}\n$2`);
+  }
+
+  // 5. WhatsApp & Contact links
+  if (content.contactInfo && content.contactInfo.whatsappNumber) {
+    const num = content.contactInfo.whatsappNumber;
+    const msg = encodeURIComponent(content.contactInfo.whatsappDefaultMessage || "Hi Abdul Moiz, I'd like to discuss my project.").replace(/'/g, '%27');
+    const targetUrl = `https://api.whatsapp.com/send?phone=${num}&text=${msg}`;
+    html = html.replace(/https:\/\/api\.whatsapp\.com\/send\?phone=[^"\s]+/g, targetUrl);
+  }
+
+  // 6. Theme CSS
+  const themeCss = getThemeCss(content.theme);
+  if (html.includes('<style id="dynamic-theme-vars">')) {
+    html = html.replace(/<style id="dynamic-theme-vars">[\s\S]*?<\/style>/, themeCss);
+  } else {
+    html = html.replace('</head>', `${themeCss}\n</head>`);
+  }
+
+  // 7. Header (Desktop & Mobile)
+  if (content.header) {
+    const headerHtml = generateHeaderHtml(content.header, '/');
+    html = html.replace(/<header[\s\S]*?<\/header>/, headerHtml);
+
+    // Mobile menu inside offcanvas
+    const mobileMenuUl = generateMobileMenuUlHtml(content.header, '/');
+    html = html.replace(
+      /(<div class="tw-main-menu-mobile menu-hover-active">\s*<nav class="main-menu">\s*<ul[^>]*>)[\s\S]*?(<\/ul>\s*<\/nav>\s*<\/div>)/,
+      `$1\n${mobileMenuUl}\n            </ul>\n          </nav>\n        </div>`
+    );
+
+    // Mobile offcanvas logo
+    if (content.header.logo) {
+      const hLogo = content.header.logo.startsWith('/') || content.header.logo.startsWith('http') ? content.header.logo : ('/' + content.header.logo);
+      html = html.replace(
+        /(<div class="twoffcanvas__logo">\s*<a[^>]*>\s*<img[^>]*src=")[^"]*("[^>]*alt=")[^"]*("[^>]*style="[^"]*max-width:\s*)[^;"]*(;?[^"]*"\s*>\s*<\/a>\s*<\/div>)/,
+        `$1${escapeHtml(hLogo)}$2${escapeHtml(content.header.logoAlt || 'Moiz Studio Logo')}$3${escapeHtml(content.header.logoMaxWidth || '230px')}$4`
+      );
+    }
+  }
+
+  // 8. Footer
+  if (content.footer) {
+    const footerHtml = generateFooterHtml(content.footer, content.contactInfo);
+    html = html.replace(/<(section|footer)[^>]*class="[^"]*footer-three-area[^"]*"[\s\S]*?<\/(section|footer)>/, footerHtml);
+  }
+
+  safeWriteFileSync(filePath, html, 'utf8');
+}
+
+/**
+ * Synchronize work.html and work/index.html directly on disk
+ */
+function renderWorkHtml(content) {
+  const files = [
+    path.join(ROOT_DIR, 'work.html'),
+    path.join(ROOT_DIR, 'work', 'index.html')
+  ];
+
+  const wp = content.workPage || {};
+  const themeCss = getThemeCss(content.theme);
+
+  for (const filePath of files) {
+    if (!fs.existsSync(filePath)) continue;
+    let html = fs.readFileSync(filePath, 'utf8');
+
+    // Title & Intro
+    if (wp.title) {
+      html = html.replace(
+        /(<h1 class="work-hero-title"[^>]*>)[^<]*(<span[^>]*>[^<]*<\/span>)?(<\/h1>)/,
+        `$1${escapeHtml(wp.title)} <span class="text-main-two-600">${escapeHtml(wp.titleAccent || '')}</span>$3`
+      );
+    }
+    if (wp.intro) {
+      html = html.replace(
+        /(<p class="work-hero-desc"[^>]*>)[\s\S]*?(<\/p>)/,
+        `$1${escapeHtml(wp.intro)}$2`
+      );
+    }
+    if (wp.statsPillCount && wp.statsPillLabel) {
+      html = html.replace(
+        /(<span class="work-stats-text"[^>]*>)[\s\S]*?(<\/span>)/,
+        `$1${escapeHtml(wp.statsPillCount)} ${escapeHtml(wp.statsPillLabel).toUpperCase()}$2`
+      );
+    }
+
+    // Trusted Partners Strip
+    if (Array.isArray(wp.trustedPartners) && wp.trustedPartners.length) {
+      const partnersHtml = wp.trustedPartners.map(p => `
+                <div class="work-trusted-item" title="${escapeHtml(p.name)}"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt || p.name)}" width="140" height="32" loading="lazy" /></div>
+      `.trim()).join('\n                ');
+
+      const stripHtml = `          <section class="work-trusted-strip-area position-relative z-1">
+            <div class="container tw-container-1800-px">
+              <p class="work-trusted-intro" data-aos="fade-up" data-aos-duration="800">
+                ${escapeHtml(wp.trustedIntro || 'Over 80+ businesses globally have relied on us to craft their digital products')}
+              </p>
+              <div id="trustedPartnersRow" class="work-trusted-pill-box" data-aos="fade-up" data-aos-duration="800">
+                ${partnersHtml}
+              </div>
+            </div>
+          </section>`;
+
+      html = html.replace(/<section class="work-trusted-strip-area[\s\S]*?<\/section>/, stripHtml);
+    }
+
+    // WhatsApp
+    if (content.contactInfo && content.contactInfo.whatsappNumber) {
+      const num = content.contactInfo.whatsappNumber;
+      const msg = encodeURIComponent(content.contactInfo.whatsappDefaultMessage || "Hi Abdul Moiz, I'd like to discuss my project.").replace(/'/g, '%27');
+      const targetUrl = `https://api.whatsapp.com/send?phone=${num}&text=${msg}`;
+      html = html.replace(/https:\/\/api\.whatsapp\.com\/send\?phone=[^"\s]+/g, targetUrl);
+    }
+
+    // Theme
+    if (html.includes('<style id="dynamic-theme-vars">')) {
+      html = html.replace(/<style id="dynamic-theme-vars">[\s\S]*?<\/style>/, themeCss);
+    } else {
+      html = html.replace('</head>', `${themeCss}\n</head>`);
+    }
+
+    // Header (Desktop & Mobile)
+    if (content.header) {
+      const headerHtml = generateHeaderHtml(content.header, '/work');
+      html = html.replace(/<header[\s\S]*?<\/header>/, headerHtml);
+
+      const mobileMenuUl = generateMobileMenuUlHtml(content.header, '/work');
+      html = html.replace(
+        /(<div class="tw-main-menu-mobile menu-hover-active">\s*<nav class="main-menu">\s*<ul[^>]*>)[\s\S]*?(<\/ul>\s*<\/nav>\s*<\/div>)/,
+        `$1\n${mobileMenuUl}\n            </ul>\n          </nav>\n        </div>`
+      );
+
+      if (content.header.logo) {
+        const hLogo = content.header.logo.startsWith('/') || content.header.logo.startsWith('http') ? content.header.logo : ('/' + content.header.logo);
+        html = html.replace(
+          /(<div class="twoffcanvas__logo">\s*<a[^>]*>\s*<img[^>]*src=")[^"]*("[^>]*alt=")[^"]*("[^>]*style="[^"]*max-width:\s*)[^;"]*(;?[^"]*"\s*>\s*<\/a>\s*<\/div>)/,
+          `$1${escapeHtml(hLogo)}$2${escapeHtml(content.header.logoAlt || 'Moiz Studio Logo')}$3${escapeHtml(content.header.logoMaxWidth || '230px')}$4`
+        );
+      }
+    }
+
+    // Footer
+    if (content.footer) {
+      const footerHtml = generateFooterHtml(content.footer, content.contactInfo);
+      html = html.replace(/<(section|footer)[^>]*class="[^"]*footer-three-area[^"]*"[\s\S]*?<\/(section|footer)>/, footerHtml);
+    }
+
+    safeWriteFileSync(filePath, html, 'utf8');
+  }
+}
+
 module.exports = {
+  renderIndexHtml,
+  renderWorkHtml,
   renderAll,
   renderCaseStudyPage,
   deleteCaseStudyPage,
