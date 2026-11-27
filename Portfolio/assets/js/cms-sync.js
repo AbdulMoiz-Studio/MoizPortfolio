@@ -376,7 +376,7 @@
     if (!featured.length) return;
 
     // Preserve the bottom circle button
-    const circleBtn = portfolioWrapper.querySelector('.about-three-counter.portfolio-three-counter');
+    const circleBtn = portfolioWrapper.querySelector('.portfolio-three-counter');
     const circleBtnHtml = circleBtn ? circleBtn.outerHTML : '';
 
     const itemsHtml = featured.map(p => {

@@ -256,10 +256,9 @@
     });
 
     // 5. ScrollSpy with ScrollTrigger: sync URL & active nav as user scrolls on homepage only
-    const currentNormPath = (window.location.pathname || "/").replace(/\/$/, "");
-    const isDedicatedSubpage = currentNormPath === "/work" || currentNormPath.startsWith("/work/");
+    const isHomePage = document.querySelector(".banner-three-area") !== null;
 
-    if (!isDedicatedSubpage) {
+    if (isHomePage) {
       const sectionList = [
         { id: "about", path: "/about" },
         { id: "services", path: "/services" },
@@ -294,11 +293,7 @@
     }
 
     function syncScrollSection(path) {
-      if (isAutoScrolling) return;
-      const currentNorm = (window.location.pathname || "/").replace(/\/$/, "");
-      if (currentNorm === "/work" || currentNorm.startsWith("/work/")) {
-        return; // Preserve /work and /work/* URLs at all times
-      }
+      if (isAutoScrolling || !isHomePage) return;
       const current = getCleanPath();
       if (current !== path) {
         if (window.history && window.history.replaceState) {
