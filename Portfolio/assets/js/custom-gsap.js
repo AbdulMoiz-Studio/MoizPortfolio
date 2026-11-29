@@ -854,8 +854,8 @@
         scrollTrigger: {
           trigger: ".two26-desktop-flow",
           start: "top 75%",
-          end: "bottom 60%",
-          scrub: 1,
+          end: "bottom 85%",
+          scrub: 0.2,
           invalidateOnRefresh: true,
         },
       });
@@ -875,9 +875,9 @@
         ease: "none",
         scrollTrigger: {
           trigger: ".two26-mobile-flow",
-          start: "top 60%",
-          end: "bottom 40%",
-          scrub: 0.2,
+          start: "top 75%",
+          end: "bottom 85%",
+          scrub: 0.1,
           invalidateOnRefresh: true,
         },
       });

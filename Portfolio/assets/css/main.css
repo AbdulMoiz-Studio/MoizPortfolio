@@ -7334,7 +7334,8 @@ input:focus-visible {
   margin-bottom: 50px;
 }
 
-.twoffcanvas__contact-title h5 {
+.twoffcanvas__contact-title h5,
+.twoffcanvas__contact-title .twoffcanvas__contact-heading {
   font-size: 24px;
   text-transform: uppercase;
   margin-bottom: 30px;

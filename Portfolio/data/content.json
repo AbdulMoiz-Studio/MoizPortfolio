@@ -19,6 +19,7 @@
     "headerLogo": "/assets/images/thumbs/final logo-header.png",
     "footerLogo": "/assets/images/thumbs/final logo-footer.png",
     "googleSearchConsole": "",
+    "googleAnalyticsId": "G-TVLGHRTSLZ",
     "analyticsHead": "",
     "analyticsBody": "",
     "maintenanceMode": false,
@@ -372,7 +373,7 @@
         "Responsive Design"
       ],
       "liveUrl": "https://www.mikenellis.com/",
-      "image": "/assets/images/work/mikenellis-main.png",
+      "image": "/assets/images/work/mikenellis-main.webp",
       "imageAlt": "Mike Nellis Personal Brand Wix Studio Website Case Study Preview",
       "breadcrumb": "WIX STUDIO CASE STUDY",
       "heroIntro": "A premium Wix Studio website designed and developed to build a strong digital presence, deliver a responsive experience and support on-page SEO.",
@@ -399,15 +400,15 @@
       },
       "gallery": [
         {
-          "src": "/assets/images/work/mikenellis-main.png",
+          "src": "/assets/images/work/mikenellis-main.webp",
           "alt": "MIKE NELLIS - Visual Mockup 1"
         },
         {
-          "src": "/assets/images/work/mike-nellis-1.png",
+          "src": "/assets/images/work/mike-nellis-1.webp",
           "alt": "MIKE NELLIS - Visual Mockup 2"
         },
         {
-          "src": "/assets/images/work/mikenellis-2.png",
+          "src": "/assets/images/work/mikenellis-2.webp",
           "alt": "MIKE NELLIS - Visual Mockup 3"
         }
       ],
@@ -419,7 +420,7 @@
       "seo": {
         "metaTitle": "Mike Nellis | Wix Studio Website Design & Development | Abdul Moiz Portfolio",
         "metaDescription": "Explore the Mike Nellis Wix Studio case study by Abdul Moiz. High-impact personal brand website built with a bold visual identity, responsive design, and on-page SEO.",
-        "ogImage": "/assets/images/work/mikenellis-main.png"
+        "ogImage": "/assets/images/work/mikenellis-main.webp"
       },
       "overrideRelated": []
     },
@@ -447,7 +448,7 @@
         "SEO"
       ],
       "liveUrl": "https://www.inpro-analytics.at/",
-      "image": "/assets/images/work/inpro-main.png",
+      "image": "/assets/images/work/inpro-main.webp",
       "imageAlt": "Inpro Analytics Technology & Velo Website Case Study Preview",
       "breadcrumb": "WIX STUDIO CASE STUDY",
       "heroIntro": "An agency-level Wix Studio website for a data science and analytics company, with a custom-built careers page powered by Velo.",
@@ -474,19 +475,19 @@
       },
       "gallery": [
         {
-          "src": "/assets/images/work/inpro-main.png",
+          "src": "/assets/images/work/inpro-main.webp",
           "alt": "INPRO ANALYTICS - Visual Mockup 1"
         },
         {
-          "src": "/assets/images/work/inpro-1.png",
+          "src": "/assets/images/work/inpro-1.webp",
           "alt": "INPRO ANALYTICS - Visual Mockup 2"
         },
         {
-          "src": "/assets/images/work/inpro-2.png",
+          "src": "/assets/images/work/inpro-2.webp",
           "alt": "INPRO ANALYTICS - Visual Mockup 3"
         },
         {
-          "src": "/assets/images/work/inpro-3.png",
+          "src": "/assets/images/work/inpro-3.webp",
           "alt": "INPRO ANALYTICS - Visual Mockup 4"
         }
       ],
@@ -498,7 +499,7 @@
       "seo": {
         "metaTitle": "Inpro Analytics | Wix Studio Website Case Study | Abdul Moiz Portfolio",
         "metaDescription": "Explore Inpro Analytics Wix Studio case study by Abdul Moiz with custom Velo development and sleek modern tech UI.",
-        "ogImage": "/assets/images/work/inpro-main.png"
+        "ogImage": "/assets/images/work/inpro-main.webp"
       },
       "overrideRelated": []
     },
@@ -524,7 +525,7 @@
         "Responsive Design"
       ],
       "liveUrl": "https://www.denverpetsittingcompany.com/",
-      "image": "/assets/images/work/DPS-main.png",
+      "image": "/assets/images/work/DPS-main.webp",
       "imageAlt": "Denver Pet Sitting Company Pet Care Wix Studio Website Case Study Preview",
       "breadcrumb": "WIX STUDIO CASE STUDY",
       "heroIntro": "A playful, friendly Wix Studio website designed for a pet sitting company, built to connect with pet owners.",
@@ -551,15 +552,15 @@
       },
       "gallery": [
         {
-          "src": "/assets/images/work/DPS-main.png",
+          "src": "/assets/images/work/DPS-main.webp",
           "alt": "Denver Pet Sitting Company - Visual Mockup 1"
         },
         {
-          "src": "/assets/images/work/dps-1.png",
+          "src": "/assets/images/work/dps-1.webp",
           "alt": "Denver Pet Sitting Company - Visual Mockup 2"
         },
         {
-          "src": "/assets/images/work/dps-2.png",
+          "src": "/assets/images/work/dps-2.webp",
           "alt": "Denver Pet Sitting Company - Visual Mockup 3"
         }
       ],
@@ -571,7 +572,7 @@
       "seo": {
         "metaTitle": "Denver Pet Sitting Company | Wix Studio Design Case Study | Abdul Moiz",
         "metaDescription": "Explore Denver Pet Sitting Company case study by Abdul Moiz. High-converting Wix Studio website built with playful UI/UX.",
-        "ogImage": "/assets/images/work/DPS-main.png"
+        "ogImage": "/assets/images/work/DPS-main.webp"
       },
       "overrideRelated": []
     },
@@ -599,7 +600,7 @@
         "SEO"
       ],
       "liveUrl": "https://vanityxo.com/",
-      "image": "/assets/images/work/vanity-main.png",
+      "image": "/assets/images/work/vanity-main.webp",
       "imageAlt": "VanityXo Business Platform Wix Studio Website Case Study Preview",
       "breadcrumb": "WIX STUDIO CASE STUDY",
       "heroIntro": "A complete Wix Studio website with custom user dashboards, a login and sign-up system, and SEO for a growing business platform.",
@@ -626,19 +627,19 @@
       },
       "gallery": [
         {
-          "src": "/assets/images/work/vanity-main.png",
+          "src": "/assets/images/work/vanity-main.webp",
           "alt": "VanityXo - Visual Mockup 1"
         },
         {
-          "src": "/assets/images/work/vanity-1.png",
+          "src": "/assets/images/work/vanity-1.webp",
           "alt": "VanityXo - Visual Mockup 2"
         },
         {
-          "src": "/assets/images/work/vanity-2.png",
+          "src": "/assets/images/work/vanity-2.webp",
           "alt": "VanityXo - Visual Mockup 3"
         },
         {
-          "src": "/assets/images/work/vanity-3.png",
+          "src": "/assets/images/work/vanity-3.webp",
           "alt": "VanityXo - Visual Mockup 4"
         }
       ],
@@ -650,7 +651,7 @@
       "seo": {
         "metaTitle": "VanityXo | Wix Studio Website Case Study | Abdul Moiz Portfolio",
         "metaDescription": "Explore the VanityXo case study by Abdul Moiz with custom dashboards, sign-up flows, and on-page SEO.",
-        "ogImage": "/assets/images/work/vanity-main.png"
+        "ogImage": "/assets/images/work/vanity-main.webp"
       },
       "overrideRelated": []
     }
@@ -918,7 +919,7 @@
     },
     {
       "id": "media-67uu3ju",
-      "url": "/assets/images/work/mikenellis-main.png",
+      "url": "/assets/images/work/mikenellis-main.webp",
       "title": "Mike Nellis Main Mockup",
       "alt": "Mike Nellis Main Mockup",
       "slot": "Project: mike-nellis",
@@ -926,7 +927,7 @@
     },
     {
       "id": "media-cwigycn",
-      "url": "/assets/images/work/mike-nellis-1.png",
+      "url": "/assets/images/work/mike-nellis-1.webp",
       "title": "Mike Nellis Slide 2",
       "alt": "Mike Nellis Slide 2",
       "slot": "Project: mike-nellis gallery",
@@ -934,7 +935,7 @@
     },
     {
       "id": "media-vjmzba1",
-      "url": "/assets/images/work/mikenellis-2.png",
+      "url": "/assets/images/work/mikenellis-2.webp",
       "title": "Mike Nellis Slide 3",
       "alt": "Mike Nellis Slide 3",
       "slot": "Project: mike-nellis gallery",
@@ -942,7 +943,7 @@
     },
     {
       "id": "media-2ssvh60",
-      "url": "/assets/images/work/inpro-main.png",
+      "url": "/assets/images/work/inpro-main.webp",
       "title": "Inpro Analytics Main",
       "alt": "Inpro Analytics Main",
       "slot": "Project: inpro-analytics",
@@ -950,7 +951,7 @@
     },
     {
       "id": "media-inpro1",
-      "url": "/assets/images/work/inpro-1.png",
+      "url": "/assets/images/work/inpro-1.webp",
       "title": "Inpro Analytics Slide 2",
       "alt": "Inpro Analytics Slide 2",
       "slot": "Project: inpro-analytics gallery",
@@ -958,7 +959,7 @@
     },
     {
       "id": "media-inpro2",
-      "url": "/assets/images/work/inpro-2.png",
+      "url": "/assets/images/work/inpro-2.webp",
       "title": "Inpro Analytics Slide 3",
       "alt": "Inpro Analytics Slide 3",
       "slot": "Project: inpro-analytics gallery",
@@ -966,7 +967,7 @@
     },
     {
       "id": "media-inpro3",
-      "url": "/assets/images/work/inpro-3.png",
+      "url": "/assets/images/work/inpro-3.webp",
       "title": "Inpro Analytics Slide 4",
       "alt": "Inpro Analytics Slide 4",
       "slot": "Project: inpro-analytics gallery",
@@ -974,7 +975,7 @@
     },
     {
       "id": "media-suchh2u",
-      "url": "/assets/images/work/DPS-main.png",
+      "url": "/assets/images/work/DPS-main.webp",
       "title": "Denver Pet Sitting Main",
       "alt": "Denver Pet Sitting Main",
       "slot": "Project: denver-pet-sitting-company",
@@ -982,7 +983,7 @@
     },
     {
       "id": "media-dps1",
-      "url": "/assets/images/work/dps-1.png",
+      "url": "/assets/images/work/dps-1.webp",
       "title": "Denver Pet Sitting Slide 2",
       "alt": "Denver Pet Sitting Slide 2",
       "slot": "Project: denver-pet-sitting-company gallery",
@@ -990,7 +991,7 @@
     },
     {
       "id": "media-dps2",
-      "url": "/assets/images/work/dps-2.png",
+      "url": "/assets/images/work/dps-2.webp",
       "title": "Denver Pet Sitting Slide 3",
       "alt": "Denver Pet Sitting Slide 3",
       "slot": "Project: denver-pet-sitting-company gallery",
@@ -998,7 +999,7 @@
     },
     {
       "id": "media-i0cmcgf",
-      "url": "/assets/images/work/vanity-main.png",
+      "url": "/assets/images/work/vanity-main.webp",
       "title": "VanityXo Main",
       "alt": "VanityXo Main",
       "slot": "Project: vanityxo",
@@ -1006,7 +1007,7 @@
     },
     {
       "id": "media-vanity1",
-      "url": "/assets/images/work/vanity-1.png",
+      "url": "/assets/images/work/vanity-1.webp",
       "title": "VanityXo Slide 2",
       "alt": "VanityXo Slide 2",
       "slot": "Project: vanityxo gallery",
@@ -1014,7 +1015,7 @@
     },
     {
       "id": "media-vanity2",
-      "url": "/assets/images/work/vanity-2.png",
+      "url": "/assets/images/work/vanity-2.webp",
       "title": "VanityXo Slide 3",
       "alt": "VanityXo Slide 3",
       "slot": "Project: vanityxo gallery",
@@ -1022,7 +1023,7 @@
     },
     {
       "id": "media-vanity3",
-      "url": "/assets/images/work/vanity-3.png",
+      "url": "/assets/images/work/vanity-3.webp",
       "title": "VanityXo Slide 4",
       "alt": "VanityXo Slide 4",
       "slot": "Project: vanityxo gallery",

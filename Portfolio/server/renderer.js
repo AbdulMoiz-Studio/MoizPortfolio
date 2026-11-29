@@ -715,6 +715,21 @@ function renderCaseStudyPage(project, allProjects, content) {
     <meta property="og:description" content="${escapeHtml(metaDesc)}" />
     <meta property="og:image" content="${ogImg}" />
 
+    <!-- Google Analytics (GA4) -->
+    <script>
+      window.GA_MEASUREMENT_ID = '${content.settings.googleAnalyticsId || 'G-XXXXXXXXXX'}';
+      if (window.GA_MEASUREMENT_ID && window.GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_MEASUREMENT_ID;
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', window.GA_MEASUREMENT_ID);
+      }
+    </script>
+
     <!-- Favicon -->
     <link rel="icon" href="${content.settings.favicon}" type="image/png" />
     <link rel="apple-touch-icon" href="${content.settings.favicon}" />
@@ -786,7 +801,7 @@ ${generateMobileMenuUlHtml(content.header, '/work')}
           </div>
           <div class="tw-offcanvas-2-right-inner d-flex flex-column justify-content-between h-100">
             <div class="twoffcanvas__contact-info">
-              <div class="twoffcanvas__contact-title"><h5 class="text-white">Contact us</h5></div>
+              <div class="twoffcanvas__contact-title"><p class="twoffcanvas__contact-heading text-white mb-0">Contact us</p></div>
               <ul>
                 <li><span class="text-main-two-600 tw-text-xl"><i class="ph ph-map-pin-line"></i></span><span class="text-white">${escapeHtml(content.contactInfo.location)}</span></li>
                 <li><span class="text-main-two-600 tw-text-xl"><i class="ph ph-envelope"></i></span><a class="text-white" href="mailto:${escapeHtml(content.contactInfo.email)}">${escapeHtml(content.contactInfo.email)}</a></li>
