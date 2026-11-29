@@ -30,7 +30,6 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // DOM Elements
-  const heroCountEl = document.getElementById("heroProjectCount");
   const slideTrackEl = document.getElementById("slideshowTrack");
   const progressSegsEl = document.getElementById("progressSegments");
   const slideshowContainer = document.getElementById("slideshowContainer");
@@ -42,10 +41,6 @@
   // -------------------------------------------------------------------------
   // 1. Initial Hero Setup
   // -------------------------------------------------------------------------
-  if (heroCountEl) {
-    heroCountEl.textContent = `(${projects.length})`;
-  }
-
   if (viewAllBtn) {
     viewAllBtn.addEventListener("click", function (e) {
       e.preventDefault();
@@ -253,13 +248,32 @@
   // -------------------------------------------------------------------------
   function renderPartnersStrip() {
     const rowEl = document.getElementById("trustedPartnersRow");
-    if (!rowEl || !industryPartners) return;
+    if (!rowEl || !industryPartners || !industryPartners.length) return;
 
-    rowEl.innerHTML = industryPartners.map(p => `
-      <div class="work-trusted-item" title="${p.name}">
-        <img src="${p.src}" alt="${p.alt}" width="140" height="36" loading="lazy" />
+    // Build enough duplicates (>= 18 items) so group width is > 3500px, eliminating any gap on all screens
+    let list = [...industryPartners];
+    if (list.length > 0) {
+      while (list.length < 18) {
+        list = list.concat(industryPartners);
+      }
+    }
+
+    const itemsHtml = list.map(p => `
+      <div class="work-trusted-item" title="${p.name || ''}">
+        <img src="${p.src}" alt="${p.alt || p.name || 'Client Logo'}" width="140" height="36" loading="lazy" />
       </div>
     `).join("");
+
+    rowEl.innerHTML = `
+      <div class="work-trusted-marquee-track">
+        <div class="work-trusted-marquee-group">
+          ${itemsHtml}
+        </div>
+        <div class="work-trusted-marquee-group" aria-hidden="true">
+          ${itemsHtml}
+        </div>
+      </div>
+    `;
   }
 
   // -------------------------------------------------------------------------
@@ -553,9 +567,6 @@
     if (newWorkPage && Array.isArray(newWorkPage.trustedPartners)) {
       industryPartners = newWorkPage.trustedPartners;
       renderPartnersStrip();
-    }
-    if (heroCountEl) {
-      heroCountEl.textContent = `(${projects.length})`;
     }
     renderSlideshow();
     renderFilterChips();

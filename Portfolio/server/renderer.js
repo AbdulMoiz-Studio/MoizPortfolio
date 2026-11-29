@@ -746,8 +746,8 @@ function renderCaseStudyPage(project, allProjects, content) {
         <div class="tw-offcanvas-2-left left-box">
           <div class="tw-offcanvas-2-left-wrap d-flex justify-content-between align-items-center">
             <div class="twoffcanvas__logo">
-              <a class="logo-1" href="/" data-route="/">
-                <img src="${(content.header?.logo || content.settings.headerLogo || '/assets/images/thumbs/final logo-header.png')}" alt="${escapeHtml(content.header?.logoAlt || content.settings.siteTitle)}" style="max-width: ${escapeHtml(content.header?.logoMaxWidth || '230px')};">
+                <a class="logo-1" href="/" data-route="/">
+                  <img src="${(content.header?.offcanvasLogo || '/assets/images/thumbs/final-logo-footer.png')}" alt="${escapeHtml(content.header?.logoAlt || content.settings.siteTitle)}" style="max-width: ${escapeHtml(content.header?.logoMaxWidth || '230px')};">
               </a>
             </div>
             <div class="tw-offcanvas-2-close d-md-none text-end">
@@ -1097,7 +1097,7 @@ function renderIndexHtml(content) {
           <ul class="d-flex tw-gap-205 flex-wrap">
             ${s.bullets.map(b => `
               <li>
-                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">${escapeHtml(b)}</span>
+                <span class="service-tag text-uppercase fw-medium position-relative z-1 cursor-default">${escapeHtml(b)}</span>
               </li>
             `).join('\n')}
           </ul>
@@ -1115,7 +1115,7 @@ function renderIndexHtml(content) {
               </div>
               <div>
                 <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
-                  <a href="${link}">${escapeHtml(s.title)}</a>
+                  ${escapeHtml(s.title)}
                 </h2>
                 <p class="text-neutral-400 tw-text-base tw-mb-4">
                   ${escapeHtml(s.description)}
@@ -1225,49 +1225,93 @@ ${platformsInnerHtml}
     html = html.replace(/<section class="brand-three-area[\s\S]*?<\/section>/, platformsSectionHtml);
   }
 
-  // 4. Process Steps
+  // 4. Process Steps (Interactive Curved Flow)
   if (Array.isArray(content.processSteps) && content.processSteps.length) {
     const sortedSteps = [...content.processSteps].sort((a, b) => (a.order || 0) - (b.order || 0));
-    const leftSteps = sortedSteps.filter((_, idx) => idx % 2 === 0);
-    const rightSteps = sortedSteps.filter((_, idx) => idx % 2 === 1);
 
-    const renderCard = (st, idx) => `
-      <div class="process-card-wrap">
-        <div class="process-card">
-          <div class="process-step-num">${escapeHtml(st.num || st.stepNumber || String(idx + 1).padStart(2, '0'))}</div>
-          <h3 class="process-step-title">${escapeHtml(st.title)}</h3>
-          <p class="process-step-desc">${escapeHtml(st.desc || st.description || '')}</p>
+    const stepIcons = [
+      // Step 1: DISCOVER
+      `<svg class="two26-icon-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="20" r="14" stroke="#FF5A1F" stroke-width="2.5" fill="#FFFFFF"/>
+        <path d="M20 34h8M21 38h6" stroke="#FF5A1F" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M21 20a3 3 0 1 1 6 0c0 3-3 4-3 7" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="24" cy="30" r="1" fill="#FF5A1F"/>
+        <path d="M12 8l-2-2M36 8l2-2M6 20H4M44 20h-2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      // Step 2: PLAN
+      `<svg class="two26-icon-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="10" width="32" height="28" rx="6" stroke="#FF5A1F" stroke-width="2.5" fill="#FFFFFF"/>
+        <line x1="14" y1="18" x2="26" y2="18" stroke="#FF5A1F" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="14" y1="24" x2="34" y2="24" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/>
+        <line x1="14" y1="30" x2="28" y2="30" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="34" cy="18" r="3" fill="#FF5A1F"/>
+      </svg>`,
+      // Step 3: DESIGN
+      `<svg class="two26-icon-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="8" width="36" height="30" rx="6" stroke="#FF5A1F" stroke-width="2.5" fill="#FFFFFF"/>
+        <line x1="6" y1="17" x2="42" y2="17" stroke="#FF5A1F" stroke-width="1.8"/>
+        <circle cx="12" cy="12.5" r="1.5" fill="#FF5A1F"/>
+        <circle cx="17" cy="12.5" r="1.5" fill="#FF5A1F"/>
+        <circle cx="22" cy="12.5" r="1.5" fill="#FF5A1F"/>
+        <path d="M20 28l4-4 8 8M28 22l6 6" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      // Step 4: DEVELOP
+      `<svg class="two26-icon-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="8" width="36" height="32" rx="6" stroke="#FF5A1F" stroke-width="2.5" fill="#FFFFFF"/>
+        <path d="M15 20l-4 4 4 4M25 20l4 4-4 4M21 18l-2 12" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="34" cy="24" r="2.5" fill="#FF5A1F"/>
+      </svg>`,
+      // Step 5: OPTIMIZE
+      `<svg class="two26-icon-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 32a16 16 0 1 1 28 0" stroke="#FF5A1F" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M24 24l7-7" stroke="#FF5A1F" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="3" fill="#FF5A1F"/>
+        <path d="M24 8v3M10 20h3M35 20h3" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      // Step 6: LAUNCH
+      `<svg class="two26-icon-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 6c-6 3-10 10-10 18l4 4 6-2 6 2 4-4c0-8-4-15-10-18z" stroke="#FF5A1F" stroke-width="2.5" stroke-linejoin="round" fill="#FFFFFF"/>
+        <circle cx="24" cy="18" r="3" stroke="#FF5A1F" stroke-width="2" fill="#FFFFFF"/>
+        <path d="M14 24l-6 4 3 4 5-2M34 24l6 4-3 4-5-2M24 32v10M20 37l4 5 4-5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+    ];
+
+    const desktopStepsHtml = sortedSteps.map((st, idx) => `
+      <div class="two26-step-node two26-step-${idx + 1}" data-step="${idx + 1}">
+        <div class="two26-step-header">
+          <span class="two26-step-num">${escapeHtml(st.num || st.stepNumber || String(idx + 1).padStart(2, '0'))}</span>
+          <h3 class="two26-step-title">${escapeHtml(st.title)}</h3>
+          <div class="two26-step-icon">
+            ${stepIcons[idx % stepIcons.length]}
+          </div>
+        </div>
+        <div class="two26-pill-wrap">
+          <div class="two26-pill">
+            <p class="two26-pill-desc">${escapeHtml(st.desc || st.description || '')}</p>
+          </div>
         </div>
       </div>
-    `;
-
-    const leftHtml = leftSteps.map((st, i) => renderCard(st, i * 2)).join('\n');
-    const rightHtml = rightSteps.map((st, i) => renderCard(st, (i * 2) + 1)).join('\n');
-
-    html = html.replace(/(<div class="process-column-left">)[\s\S]*?(<\/div><!-- \/process-column-left -->)/, `$1\n${leftHtml}\n$2`);
-    html = html.replace(/(<div class="process-column-right">)[\s\S]*?(<\/div><!-- \/process-column-right -->)/, `$1\n${rightHtml}\n$2`);
-
-    const mobileConnector = `
-      <div class="process-connector-mobile" aria-hidden="true">
-        <svg viewBox="0 0 24 38" fill="none" width="24" height="38">
-          <path d="M12 2 L12 26" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-          <polygon points="7,25 12,34 17,25" fill="#94a3b8"/>
-        </svg>
-      </div>
-    `;
-
-    const mobileHtml = sortedSteps.map((st, idx) => `
-      <div class="process-card-wrap">
-        <div class="process-card">
-          <div class="process-step-num">${escapeHtml(st.num || st.stepNumber || String(idx + 1).padStart(2, '0'))}</div>
-          <h3 class="process-step-title">${escapeHtml(st.title)}</h3>
-          <p class="process-step-desc">${escapeHtml(st.desc || st.description || '')}</p>
-        </div>
-      </div>
-      ${idx < sortedSteps.length - 1 ? mobileConnector : ''}
     `).join('\n');
 
-    html = html.replace(/(<div class="process-mobile-flow">)[\s\S]*?(<\/div><!-- \/process-mobile-flow -->)/, `$1\n${mobileHtml}\n$2`);
+    const mobileStepsHtml = sortedSteps.map((st, idx) => `
+      <div class="two26-step-node two26-mobile-step-${idx + 1}" data-step="${idx + 1}">
+        <div class="two26-step-header">
+          <span class="two26-step-num">${escapeHtml(st.num || st.stepNumber || String(idx + 1).padStart(2, '0'))}</span>
+          <h3 class="two26-step-title">${escapeHtml(st.title)}</h3>
+          <div class="two26-step-icon">
+            ${stepIcons[idx % stepIcons.length]}
+          </div>
+        </div>
+        <div class="two26-pill-wrap">
+          <div class="two26-pill">
+            <p class="two26-pill-desc">${escapeHtml(st.desc || st.description || '')}</p>
+          </div>
+        </div>
+      </div>
+    `).join('\n');
+
+    html = html.replace(/(<div class="two26-steps-desktop">)[\s\S]*?(<\/div><!-- \/two26-steps-desktop -->)/, `$1\n${desktopStepsHtml}\n$2`);
+    html = html.replace(/(<div class="two26-steps-mobile">)[\s\S]*?(<\/div><!-- \/two26-steps-mobile -->)/, `$1\n${mobileStepsHtml}\n$2`);
   }
 
   // 5. WhatsApp & Contact links
@@ -1298,14 +1342,12 @@ ${platformsInnerHtml}
       `$1\n${mobileMenuUl}\n            </ul>\n          </nav>\n        </div>`
     );
 
-    // Mobile offcanvas logo
-    if (content.header.logo) {
-      const hLogo = content.header.logo.startsWith('/') || content.header.logo.startsWith('http') ? content.header.logo : ('/' + content.header.logo);
-      html = html.replace(
-        /(<div class="twoffcanvas__logo">\s*<a[^>]*>\s*<img[^>]*src=")[^"]*("[^>]*alt=")[^"]*("[^>]*style="[^"]*max-width:\s*)[^;"]*(;?[^"]*"\s*>\s*<\/a>\s*<\/div>)/,
-        `$1${escapeHtml(hLogo)}$2${escapeHtml(content.header.logoAlt || 'Moiz Studio Logo')}$3${escapeHtml(content.header.logoMaxWidth || '230px')}$4`
-      );
-    }
+    // Mobile offcanvas logo (white logo for dark drawer)
+    const oLogo = content.header?.offcanvasLogo || '/assets/images/thumbs/final-logo-footer.png';
+    html = html.replace(
+      /(<div class="twoffcanvas__logo">\s*<a[^>]*>\s*<img[^>]*src=")[^"]*("[^>]*alt=")[^"]*("[^>]*style="[^"]*max-width:\s*)[^;"]*(;?[^"]*"\s*>\s*<\/a>\s*<\/div>)/,
+      `$1${escapeHtml(oLogo)}$2${escapeHtml(content.header?.logoAlt || 'Moiz Studio Logo')}$3${escapeHtml(content.header?.logoMaxWidth || '230px')}$4`
+    );
   }
 
   // 8. Footer
@@ -1353,9 +1395,15 @@ function renderWorkHtml(content) {
       );
     }
 
-    // Trusted Partners Strip
+    // Trusted Partners Strip (Infinite Marquee LTR)
     if (Array.isArray(wp.trustedPartners) && wp.trustedPartners.length) {
-      const partnersHtml = wp.trustedPartners.map(p => `
+      let list = [...wp.trustedPartners];
+      if (list.length > 0 && list.length < 6) {
+        while (list.length < 6) {
+          list = list.concat(wp.trustedPartners);
+        }
+      }
+      const partnersHtml = list.map(p => `
                 <div class="work-trusted-item" title="${escapeHtml(p.name)}"><img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.alt || p.name)}" width="140" height="32" loading="lazy" /></div>
       `.trim()).join('\n                ');
 
@@ -1365,7 +1413,14 @@ function renderWorkHtml(content) {
                 ${escapeHtml(wp.trustedIntro || 'Over 80+ businesses globally have relied on us to craft their digital products')}
               </p>
               <div id="trustedPartnersRow" class="work-trusted-pill-box" data-aos="fade-up" data-aos-duration="800">
-                ${partnersHtml}
+                <div class="work-trusted-marquee-track">
+                  <div class="work-trusted-marquee-group">
+                    ${partnersHtml}
+                  </div>
+                  <div class="work-trusted-marquee-group" aria-hidden="true">
+                    ${partnersHtml}
+                  </div>
+                </div>
               </div>
             </div>
           </section>`;
@@ -1399,13 +1454,11 @@ function renderWorkHtml(content) {
         `$1\n${mobileMenuUl}\n            </ul>\n          </nav>\n        </div>`
       );
 
-      if (content.header.logo) {
-        const hLogo = content.header.logo.startsWith('/') || content.header.logo.startsWith('http') ? content.header.logo : ('/' + content.header.logo);
-        html = html.replace(
-          /(<div class="twoffcanvas__logo">\s*<a[^>]*>\s*<img[^>]*src=")[^"]*("[^>]*alt=")[^"]*("[^>]*style="[^"]*max-width:\s*)[^;"]*(;?[^"]*"\s*>\s*<\/a>\s*<\/div>)/,
-          `$1${escapeHtml(hLogo)}$2${escapeHtml(content.header.logoAlt || 'Moiz Studio Logo')}$3${escapeHtml(content.header.logoMaxWidth || '230px')}$4`
-        );
-      }
+      const oLogo = content.header?.offcanvasLogo || '/assets/images/thumbs/final-logo-footer.png';
+      html = html.replace(
+        /(<div class="twoffcanvas__logo">\s*<a[^>]*>\s*<img[^>]*src=")[^"]*("[^>]*alt=")[^"]*("[^>]*style="[^"]*max-width:\s*)[^;"]*(;?[^"]*"\s*>\s*<\/a>\s*<\/div>)/,
+        `$1${escapeHtml(oLogo)}$2${escapeHtml(content.header?.logoAlt || 'Moiz Studio Logo')}$3${escapeHtml(content.header?.logoMaxWidth || '230px')}$4`
+      );
     }
 
     // Footer

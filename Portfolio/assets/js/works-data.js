@@ -13,21 +13,33 @@ const WORKS_DATA = {
   },
   {
     "id": "partner-3",
-    "name": "Pulse Labs",
-    "src": "/assets/images/industries/placeholder-3.svg",
+    "name": "Mike Nellis",
+    "src": "/uploads/mike-1795950885315.webp",
     "alt": "Pulse Labs - Trusted Client Logo"
   },
   {
     "id": "partner-4",
-    "name": "Venture Co",
-    "src": "/assets/images/industries/placeholder-4.svg",
+    "name": "Denver Pet Sitting",
+    "src": "/uploads/denver-1795951072300.webp",
     "alt": "Venture Co - Trusted Client Logo"
   },
   {
     "id": "partner-5",
-    "name": "Horizon AI",
-    "src": "/assets/images/industries/placeholder-5.svg",
+    "name": "Match My Venue",
+    "src": "/uploads/matchmyvenue-1795951101651.webp",
     "alt": "Horizon AI - Trusted Client Logo"
+  },
+  {
+    "id": "partner-1795951141846",
+    "name": "Retrofit",
+    "src": "/uploads/retrofit-1795951229823.webp",
+    "alt": "Client Logo"
+  },
+  {
+    "id": "partner-1795951659720",
+    "name": "New Client Partner",
+    "src": "/uploads/eljolie-1795951666735.webp",
+    "alt": "Client Logo"
   }
 ],
   projects: [

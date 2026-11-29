@@ -9644,18 +9644,33 @@ body.tw-magic-cursor #magic-cursor {
 
 .portfolio-three-item:nth-child(even) {
   margin-top: 617px;
-  margin-bottom: 0;
+  margin-bottom: 30px;
 }
 
 @media screen and (max-width: 1399px) {
   .portfolio-three-item:nth-child(even) {
     margin-top: 480px;
+    margin-bottom: 30px;
   }
 }
 
 @media screen and (max-width: 1199px) {
   .portfolio-three-item:nth-child(even) {
-    margin-top: 0;
+    margin-top: 0 !important;
+    margin-bottom: 36px !important;
+  }
+  .portfolio-three-item {
+    margin-bottom: 36px !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .portfolio-three-item:nth-child(even) {
+    margin-top: 0 !important;
+    margin-bottom: 36px !important;
+  }
+  .portfolio-three-item {
+    margin-bottom: 36px !important;
   }
 }
 
@@ -10144,6 +10159,7 @@ body.tw-magic-cursor #magic-cursor {
   filter: inherit;
 }
 
+.service-three-single:hover .service-three-title,
 .service-three-single:hover .service-three-title a {
   color: var(--main-two-600);
 }
@@ -10453,11 +10469,7 @@ body.tw-magic-cursor #magic-cursor {
   }
 }
 
-@media screen and (max-width: 575px) {
-  .testimonial-three-title {
-    font-size: 2.4rem;
-  }
-}
+
 
 .testimonial-three-wrapper {
   background: #f5f5f5;
@@ -11615,15 +11627,13 @@ body.tw-magic-cursor #magic-cursor {
 @media screen and (max-width: 767px) {
   .testimonial-three-area {
     padding-top: 50px !important;
-    padding-bottom: 30px !important;
+    padding-bottom: 70px !important;
   }
   #testimonials .tw-mb-21,
   .testimonial-three-area .tw-mb-21 {
     margin-bottom: 20px !important;
   }
   .testimonial-three-title {
-    font-size: 26px !important;
-    line-height: 1.25 !important;
     margin-bottom: 8px !important;
   }
   .testimonial-three-area p.tw-text-xl {
@@ -11634,9 +11644,13 @@ body.tw-magic-cursor #magic-cursor {
   .testimonial-three-slider-wrapper {
     margin-top: 0 !important;
   }
+  .testimonial-three-active {
+    padding-block: 10px 10px !important;
+  }
   .testimonial-three-navigation {
-    margin-block-start: 16px !important;
-    margin-top: 16px !important;
+    margin-block-start: 10px !important;
+    margin-top: 10px !important;
+    margin-bottom: 25px !important;
   }
   .testimonial-three-wrapper {
     padding: 22px 18px !important;
@@ -11674,18 +11688,22 @@ body.tw-magic-cursor #magic-cursor {
   scroll-margin-top: 90px;
 }
 
+/* ==========================================================================
+   14. INTERACTIVE PROCESS SECTION (TWO26.STUDIO INSPIRED)
+   ========================================================================== */
 .process-area {
-  background-color: #f1f3f7;
+  background-color: #F5F5F5 !important;
   position: relative;
   overflow: hidden;
+  padding: 130px 0 110px;
 }
 
 .process-area::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 90, 31, 0.04) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
   pointer-events: none;
 }
 
@@ -11694,259 +11712,296 @@ body.tw-magic-cursor #magic-cursor {
   z-index: 2;
 }
 
-/* Notepad Sheet Wrapper */
-.process-notepad {
-  background: #ffffff;
-  border-radius: 32px;
-  box-shadow:
-    0 30px 70px -15px rgba(15, 23, 42, 0.09),
-    0 12px 28px -5px rgba(15, 23, 42, 0.05),
-    0 0 0 1px rgba(0, 0, 0, 0.04);
+.two26-process-wrapper {
   position: relative;
-  overflow: hidden;
-  padding: 70px 50px 90px 80px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 40px auto 0;
 }
 
-/* Notebook Binder Holes on Left */
-.process-notepad-spine {
+/* Desktop Flow (>= 768px): Aspect ratio matches 1616:2187 (~135.334%) */
+.two26-desktop-flow {
+  position: relative;
+  width: 100%;
+  padding-bottom: 135.334%;
+  display: block;
+}
+
+.two26-svg-container {
   position: absolute;
   top: 0;
-  bottom: 0;
   left: 0;
-  width: 48px;
-  background: linear-gradient(90deg, #e5e9f0 0%, #f4f6fa 85%, #ffffff 100%);
-  border-right: 1.5px dashed rgba(0, 0, 0, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  padding: 50px 0;
-  user-select: none;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 1;
 }
 
-.process-hole {
-  width: 15px;
-  height: 24px;
-  border-radius: 8px;
-  background: #cbd5e1;
-  box-shadow:
-    inset 2px 2px 5px rgba(0, 0, 0, 0.4),
-    inset -1px -1px 2px rgba(255, 255, 255, 0.8),
-    0 1px 2px rgba(255, 255, 255, 0.9);
+.two26-svg-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
-/* Process Timeline / Flow Layout */
-.process-flow {
-  position: relative;
-  max-width: 960px;
-  margin: 0 auto;
+/* Faint background track guide */
+.process-track-bg {
+  stroke: rgba(255, 90, 31, 0.2);
+  stroke-width: 16px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
 }
 
-/* Two-column staggered layout for desktop */
-.process-desktop-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 80px;
-  position: relative;
+/* Foreground active drawing track */
+.process-track-fill {
+  stroke: #FF5A1F;
+  stroke-width: 16px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(255, 90, 31, 0.28));
+  will-change: stroke-dashoffset;
 }
 
-.process-column-left {
-  display: flex;
-  flex-direction: column;
-  gap: 110px;
-}
-
-.process-column-right {
-  display: flex;
-  flex-direction: column;
-  gap: 110px;
-  padding-top: 135px; /* Perfect staggered offset */
-}
-
-/* Individual Card */
-.process-card-wrap {
-  position: relative;
-}
-
-.process-card {
-  background: #0b0c10;
-  border-radius: 24px;
-  padding: 34px 28px 28px 28px;
-  border: 1.5px solid rgba(255, 255, 255, 0.07);
-  box-shadow:
-    0 18px 40px -10px rgba(0, 0, 0, 0.45),
-    0 6px 16px -2px rgba(0, 0, 0, 0.25);
-  position: relative;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-  z-index: 2;
-}
-
-.process-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--main-two-600);
-  box-shadow:
-    0 24px 50px -12px rgba(255, 81, 0, 0.25),
-    0 8px 24px -4px rgba(0, 0, 0, 0.4),
-    0 0 0 1px var(--main-two-600);
-}
-
-/* 3D Push Pin */
-.process-pin {
+/* 3D Tube Collar Entrance / Exit */
+.two26-hole-collar {
   position: absolute;
-  top: -18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 38px;
-  height: 48px;
-  z-index: 5;
+  width: 36px;
+  height: 42px;
+  z-index: 4;
   pointer-events: none;
-  filter: drop-shadow(3px 8px 6px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
 }
 
-.process-pin svg {
+.two26-hole-collar svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Card Content Styling */
-.process-step-num {
+.two26-hole-start {
+  top: 0.2%;
+  right: 0.4%;
+  transform: translate(25%, -25%);
+}
+
+.two26-hole-end {
+  bottom: 0.2%;
+  left: 0.4%;
+  transform: translate(-25%, 25%);
+}
+
+/* Steps Overlay */
+.two26-steps-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.two26-step-node {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.two26-step-node:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+/* Step Node Coordinates on 1616x2187 curve */
+.two26-step-1 {
+  left: 55%;
+  top: 4.5%;
+}
+
+.two26-step-2 {
+  left: 14%;
+  top: 18.5%;
+}
+
+.two26-step-3 {
+  left: 41%;
+  top: 33.5%;
+}
+
+.two26-step-4 {
+  left: 64%;
+  top: 48.5%;
+}
+
+.two26-step-5 {
+  left: 20%;
+  top: 63.5%;
+}
+
+.two26-step-6 {
+  left: 47%;
+  top: 78.5%;
+}
+
+/* Step Header Typography */
+.two26-step-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.two26-step-num {
   font-family: var(--heading-font);
-  font-size: 2.15rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.85rem);
   font-weight: 800;
-  color: #ffffff;
-  line-height: 1;
-  margin-bottom: 12px;
-  letter-spacing: -0.5px;
+  color: #FF5A1F;
+  opacity: 0.6;
+  letter-spacing: -0.02em;
 }
 
-.process-step-title {
+.two26-step-title {
   font-family: var(--heading-font);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--main-two-600);
-  margin-bottom: 10px;
-  line-height: 1.25;
-  letter-spacing: 0.5px;
+  font-size: clamp(1.9rem, 3.4vw, 3.35rem);
+  font-weight: 900;
+  color: #FF5A1F;
   text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1;
 }
 
-.process-step-desc {
+.two26-step-icon {
+  width: clamp(40px, 3.4vw, 52px);
+  height: clamp(40px, 3.4vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.two26-icon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(255, 90, 31, 0.16));
+}
+
+.two26-step-node:hover .two26-step-icon {
+  transform: scale(1.2) rotate(8deg);
+}
+
+/* Tilted Pill Bubble */
+.two26-pill-wrap {
+  margin-top: 10px;
+  transform: rotate(-3.5deg);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.two26-step-node:hover .two26-pill-wrap {
+  transform: rotate(-1deg) scale(1.05);
+}
+
+.two26-pill {
+  background: #FFFFFF;
+  border: 1.5px solid #FF5A1F;
+  border-radius: 9999px;
+  padding: 8px 24px;
+  display: inline-block;
+  box-shadow: 0 4px 16px rgba(255, 90, 31, 0.1);
+  white-space: nowrap;
+}
+
+.two26-pill-desc {
   font-family: var(--body-font);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #cbd5e1;
-  margin-bottom: 0;
+  font-size: clamp(0.85rem, 1.05vw, 1.02rem);
+  font-weight: 600;
+  color: #FF5A1F;
+  margin: 0;
+  line-height: 1.4;
 }
 
-/* Connecting Lines - Hidden on Desktop */
-.process-connector {
-  display: none !important;
-}
-
-/* Left column connectors (1→2, 3→4, 5→6): curve right */
-.connector-1-2,
-.connector-3-4,
-.connector-5-6 {
-  width: 120px;
-  height: 80px;
-  margin-left: auto;
-  margin-right: -20px;
-}
-
-/* Right column connectors (2→3, 4→5): curve left */
-.connector-2-3,
-.connector-4-5 {
-  width: 120px;
-  height: 80px;
-  margin-right: auto;
-  margin-left: -20px;
-}
-
-/* Mobile Connector - Hidden on Desktop */
-.process-connector-mobile {
+/* Mobile & Tablet Flow (< 768px) */
+.two26-mobile-flow {
   display: none;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding-bottom: 382%; /* (1556 / 407) * 100% */
 }
 
-/* Responsive Media Queries */
-@media (max-width: 991px) {
-  .process-notepad {
-    padding: 50px 30px 60px 56px;
-    border-radius: 22px;
+@media (max-width: 767px) {
+  .two26-desktop-flow {
+    display: none !important;
   }
 
-  .process-desktop-grid {
-    display: none; /* Switch to single-column on mobile/tablet */
+  .two26-mobile-flow {
+    display: block !important;
   }
 
-  .process-mobile-flow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-    max-width: 440px;
-    margin: 0 auto;
+  .process-area {
+    padding: 80px 0 70px;
   }
 
-  .process-mobile-flow .process-card-wrap {
-    width: 100%;
+  .two26-mobile-step-1 {
+    left: 18%;
+    top: 4.5%;
   }
 
-  .process-connector-mobile {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: -10px 0;
-    color: #94a3b8;
+  .two26-mobile-step-2 {
+    left: 6%;
+    top: 20%;
   }
 
-  .process-connector-mobile svg {
-    width: 24px;
-    height: 36px;
-  }
-}
-
-@media (min-width: 992px) {
-  .process-mobile-flow {
-    display: none;
-  }
-}
-
-@media (max-width: 575px) {
-  .process-notepad {
-    padding: 44px 18px 50px 38px;
-    border-radius: 18px;
+  .two26-mobile-step-3 {
+    left: 18%;
+    top: 36%;
   }
 
-  .process-notepad-spine {
-    width: 26px;
+  .two26-mobile-step-4 {
+    left: 6%;
+    top: 52%;
   }
 
-  .process-hole {
-    width: 10px;
-    height: 16px;
-    border-radius: 5px;
+  .two26-mobile-step-5 {
+    left: 16%;
+    top: 68%;
   }
 
-  .process-card {
-    padding: 30px 20px 22px 20px;
-    border-radius: 18px;
+  .two26-mobile-step-6 {
+    left: 8%;
+    top: 84%;
   }
 
-  .process-step-num {
-    font-size: 1.75rem;
-    margin-bottom: 8px;
+  .two26-mobile-flow .two26-step-title {
+    font-size: 1.55rem;
   }
 
-  .process-step-title {
+  .two26-mobile-flow .two26-step-num {
     font-size: 1.15rem;
-    margin-bottom: 8px;
   }
 
-  .process-step-desc {
-    font-size: 0.9rem;
-    line-height: 1.5;
+  .two26-mobile-flow .two26-step-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .two26-mobile-flow .two26-pill {
+    white-space: normal;
+    max-width: 260px;
+    padding: 7px 16px;
+    border-radius: 20px;
+  }
+
+  .two26-mobile-flow .two26-pill-desc {
+    font-size: 0.82rem;
   }
 }
 
@@ -12355,3 +12410,176 @@ body {
 }
 
 /*# sourceMappingURL=main.css.map */
+
+/* ==========================================================================
+   SERVICE CARD TAGS (Light Grey Box, No Hover Change)
+   ========================================================================== */
+.service-three-item .portfolio-list ul li span,
+.service-three-item .portfolio-two-list ul li span,
+.service-three-item .service-tag {
+  display: inline-block !important;
+  padding: 6px 14px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 6px !important;
+  color: #e4e4e7 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  cursor: default !important;
+  user-select: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+.service-three-item .portfolio-list ul li span::before,
+.service-three-item .portfolio-two-list ul li span::before {
+  display: none !important;
+  content: none !important;
+}
+
+.service-three-item .portfolio-list ul li span:hover,
+.service-three-item .portfolio-two-list ul li span:hover,
+.service-three-single:hover .service-three-item .portfolio-list ul li span,
+.service-three-single:hover .service-three-item .portfolio-two-list ul li span,
+.service-three-item .service-tag:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #e4e4e7 !important;
+}
+
+
+/* ==========================================================================
+   Harmonized Section Titles (About, Process, Testimonials)
+   ========================================================================== */
+.about-three-title,
+.process-title,
+.testimonial-three-title {
+  font-size: 3.75rem !important; /* 60px desktop */
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+@media screen and (max-width: 1199px) {
+  .about-three-title,
+  .process-title,
+  .testimonial-three-title {
+    font-size: 3rem !important; /* 48px */
+    line-height: 1.22 !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .about-three-title,
+  .process-title,
+  .testimonial-three-title {
+    font-size: 2.5rem !important; /* 40px */
+    line-height: 1.25 !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .about-three-title,
+  .process-title,
+  .testimonial-three-title {
+    font-size: 2.125rem !important; /* 34px */
+    line-height: 1.25 !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .about-three-title,
+  .process-title,
+  .testimonial-three-title {
+    font-size: 2rem !important; /* 32px */
+    line-height: 1.25 !important;
+  }
+}
+
+
+/* ==========================================================================
+   Mobile Fixes: Stat Cards Spacing & Work Section Circular CTA Button
+   ========================================================================== */
+
+/* 1. About Section Stats Cards (Prevent Overlap on Tablet & Mobile) */
+@media screen and (max-width: 1199px) {
+  .about-three-wrap-shape {
+    position: static !important;
+    margin-block-start: 40px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+  }
+  .about-three-wrap-shape .banner-three-counter-item {
+    margin-block-start: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    max-width: 284px;
+    width: 100%;
+  }
+  .about-three-wrap-shape .banner-three-counter-item:nth-child(2) {
+    margin-block-start: 0 !important;
+    margin-top: 0 !important;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  .about-three-wrap-shape {
+    gap: 18px !important;
+  }
+  .about-three-wrap-shape .banner-three-counter-item {
+    max-width: 100% !important;
+    margin-block-start: 0 !important;
+    margin-top: 0 !important;
+  }
+  .about-three-wrap-shape .banner-three-counter-item:nth-child(2) {
+    margin-block-start: 0 !important;
+    margin-top: 0 !important;
+  }
+}
+
+/* 2. Work Section Circular CTA Button (Position cleanly below cards on Tablet & Mobile) */
+@media screen and (max-width: 1199px) {
+  .portfolio-three-counter {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-top: 40px !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    z-index: 5 !important;
+  }
+  .portfolio-three-counter .tw-hover-btn-wrapper {
+    margin: 0 auto !important;
+    display: inline-block !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .portfolio-three-counter {
+    position: static !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-top: 36px !important;
+    margin-bottom: 24px !important;
+  }
+  .portfolio-three-counter .tw-btn-circle {
+    width: 250px !important;
+    height: 250px !important;
+  }
+  .portfolio-three-counter .tw-btn-circle span {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+  .portfolio-three-counter .tw-btn-circle span i {
+    font-size: 24px !important;
+  }
+}

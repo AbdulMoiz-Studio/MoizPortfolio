@@ -399,12 +399,13 @@ main,
 }
 
 /* --------------------------------------------------------------------------
-   Trusted-By / Industries Strip (Matching Reference Screenshot 2)
+   Trusted-By / Industries Strip (Infinite Marquee Left-to-Right - Gapless)
    -------------------------------------------------------------------------- */
 .work-trusted-strip-area {
   padding-top: 30px;
   padding-bottom: 80px;
   background-color: #09090b;
+  overflow: hidden;
 }
 
 .work-trusted-intro {
@@ -420,18 +421,42 @@ main,
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.02);
-  padding: 16px 40px;
+  padding: 16px 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+}
+
+.work-trusted-marquee-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  will-change: transform;
+  animation: workLogoMarqueeLtr 32s linear infinite;
+}
+
+.work-trusted-pill-box:hover .work-trusted-marquee-track {
+  animation-play-state: paused;
+}
+
+.work-trusted-marquee-group {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 84px;
+  padding-right: 84px;
+  flex-shrink: 0;
 }
 
 .work-trusted-item {
-  flex: 1 1 130px;
-  max-width: 170px;
-  display: flex;
+  flex: 0 0 auto;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   opacity: 0.75;
@@ -444,28 +469,69 @@ main,
 }
 
 .work-trusted-item img {
-  max-width: 100%;
+  max-width: 150px;
   max-height: 32px;
   width: auto;
   height: auto;
   object-fit: contain;
+  display: block;
+}
+
+@keyframes workLogoMarqueeLtr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
 }
 
 @media (max-width: 991px) {
   .work-trusted-pill-box {
-    border-radius: 20px;
-    padding: 20px;
+    border-radius: 9999px;
+    padding: 14px 0;
+    max-width: 100%;
+  }
+  .work-trusted-marquee-group {
+    gap: 60px;
+    padding-right: 60px;
+  }
+  .work-trusted-item img {
+    max-height: 28px;
+    max-width: 130px;
+  }
+  .work-trusted-marquee-track {
+    animation-duration: 26s;
   }
 }
 
 @media (max-width: 767px) {
-  .work-trusted-pill-box {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+  .work-trusted-strip-area {
+    padding-top: 20px;
+    padding-bottom: 50px;
   }
-  .work-trusted-item {
+  .work-trusted-intro {
+    font-size: 13px;
+    margin-bottom: 14px;
+    padding: 0 12px;
+  }
+  .work-trusted-pill-box {
+    border-radius: 9999px;
+    padding: 12px 0;
     max-width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 2%, black 98%, transparent 100%);
+  }
+  .work-trusted-marquee-group {
+    gap: 44px;
+    padding-right: 44px;
+  }
+  .work-trusted-item img {
+    max-height: 24px;
+    max-width: 110px;
+  }
+  .work-trusted-marquee-track {
+    animation-duration: 20s;
   }
 }
 

@@ -339,96 +339,47 @@
     });
   }
 
-  ////////////////////////////////////////////////////
-  // 03. Text Invart Js
-  if ($(".tw-itm-title tw-itm-anim").length) {
-    let staggerAmount = 0.03,
-      translateXValue = 20,
-      delayValue = 0.1,
-      easeType = "power2.out",
-      animatedTextElements = document.querySelectorAll(
-        ".tw-itm-title tw-itm-anim",
-      );
-
-    animatedTextElements.forEach((element) => {
-      let animationSplitText = new SplitText(element, { type: "chars, words" });
-
-      ScrollTrigger.create({
-        trigger: element,
-        start: "top 85%",
-        onEnter: () => {
-          gsap.from(animationSplitText.chars, {
-            duration: 1,
-            delay: delayValue,
-            x: translateXValue,
-            autoAlpha: 0,
-            stagger: staggerAmount,
-            ease: easeType,
-          });
-        },
+  /////////////////////////////////////////////////////////////
+  // 03. Text Invert / Character Scroll-Fill Animation
+  function initTitleSplit(el) {
+    if (!el) return;
+    if (el.split && typeof el.split.revert === 'function') {
+      try { el.split.revert(); } catch (e) {}
+    }
+    el.split = new SplitText(el, {
+      type: "lines,words,chars",
+      linesClass: "split-line",
+    });
+    if ($(el).hasClass("tw-itm-anim")) {
+      gsap.set(el.split.chars, {
+        opacity: 0.3,
+        x: "-7",
       });
+    }
+    el.anim = gsap.to(el.split.chars, {
+      scrollTrigger: {
+        trigger: el,
+        start: "top 92%",
+        end: "top 60%",
+        markers: false,
+        scrub: 1,
+      },
+      x: "0",
+      y: "0",
+      rotateX: "0",
+      opacity: 1,
+      duration: 1,
+      ease: "power2.out",
+      stagger: 0.2,
     });
   }
-  if ($(".tw-sub-tilte").length) {
-    var agtsub = $(".tw-sub-tilte");
-    if (agtsub.length == 0) return;
-    gsap.registerPlugin(SplitText);
-    agtsub.each(function (index, el) {
-      el.split = new SplitText(el, {
-        type: "lines,words,chars",
-        linesClass: "split-line",
-      });
-      if ($(el).hasClass("tw-sub-anim")) {
-        gsap.set(el.split.chars, {
-          opacity: 0,
-          x: "7",
-        });
-      }
-      el.anim = gsap.to(el.split.chars, {
-        scrollTrigger: {
-          trigger: el,
-          start: "top 90%",
-          end: "top 60%",
-          markers: false,
-          scrub: 1,
-        },
-        x: "0",
-        y: "0",
-        opacity: 1,
-        duration: 0.7,
-        stagger: 0.2,
-      });
-    });
-  }
+  window.reinitScrollTextAnim = initTitleSplit;
+
   if ($(".tw-itm-title").length) {
     var txtheading = $(".tw-itm-title");
-    if (txtheading.length == 0) return;
     gsap.registerPlugin(SplitText);
     txtheading.each(function (index, el) {
-      el.split = new SplitText(el, {
-        type: "lines,words,chars",
-        linesClass: "split-line",
-      });
-      if ($(el).hasClass("tw-itm-anim")) {
-        gsap.set(el.split.chars, {
-          opacity: 0.3,
-          x: "-7",
-        });
-      }
-      el.anim = gsap.to(el.split.chars, {
-        scrollTrigger: {
-          trigger: el,
-          start: "top 92%",
-          end: "top 60%",
-          markers: false,
-          scrub: 1,
-        },
-        x: "0",
-        y: "0",
-        opacity: 1,
-        duration: 0.7,
-        stagger: 0.2,
-      });
+      initTitleSplit(el);
     });
   }
 
@@ -881,4 +832,89 @@
       scrub: 1,
     },
   });
+
+  ///////////////////////
+  // 12. Interactive Process Curved Flow (two26 inspired)
+  function initTwo26ProcessAnimation() {
+    const processSection = document.querySelector("#process");
+    if (!processSection) return;
+
+    // Desktop SVG Path Draw (>= 768px)
+    const deskPath = document.querySelector("#process-draw-path-desktop");
+    if (deskPath && typeof deskPath.getTotalLength === "function") {
+      const lenDesk = deskPath.getTotalLength();
+      gsap.set(deskPath, {
+        strokeDasharray: lenDesk,
+        strokeDashoffset: lenDesk,
+      });
+
+      gsap.to(deskPath, {
+        strokeDashoffset: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".two26-desktop-flow",
+          start: "top 75%",
+          end: "bottom 60%",
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
+
+    // Mobile SVG Path Draw (< 768px)
+    const mobPath = document.querySelector("#process-draw-path-mobile");
+    if (mobPath && typeof mobPath.getTotalLength === "function") {
+      const lenMob = mobPath.getTotalLength();
+      gsap.set(mobPath, {
+        strokeDasharray: lenMob,
+        strokeDashoffset: lenMob,
+      });
+
+      gsap.to(mobPath, {
+        strokeDashoffset: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".two26-mobile-flow",
+          start: "top 60%",
+          end: "bottom 40%",
+          scrub: 0.2,
+          invalidateOnRefresh: true,
+        },
+      });
+    }
+
+    // Animate each step node on reveal
+    const stepNodes = document.querySelectorAll(".two26-step-node");
+    stepNodes.forEach((node) => {
+      gsap.fromTo(
+        node,
+        { opacity: 0.3, y: 24, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: node,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+  }
+
+  // Run on load and whenever ScrollTrigger refreshes
+  $(window).on("load", function () {
+    initTwo26ProcessAnimation();
+    if (typeof ScrollTrigger !== "undefined") {
+      ScrollTrigger.refresh();
+    }
+  });
+
+  // Also run immediately if window is already loaded
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    setTimeout(initTwo26ProcessAnimation, 100);
+  }
 })(jQuery);

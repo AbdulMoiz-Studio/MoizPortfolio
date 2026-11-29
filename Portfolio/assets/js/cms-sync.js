@@ -151,11 +151,20 @@
     }
   }
 
-  // 4. Home About Teaser
+  // 4. Home About Teaser (Preserve SplitText character scroll animation)
   function syncHomeAbout(aboutTeaser) {
     if (!aboutTeaser) return;
     const headingEl = document.querySelector('.about-three-title');
-    if (headingEl && aboutTeaser.heading) headingEl.textContent = aboutTeaser.heading;
+    if (headingEl && aboutTeaser.heading) {
+      const currentClean = headingEl.textContent.trim().replace(/\s+/g, ' ');
+      const newClean = aboutTeaser.heading.trim().replace(/\s+/g, ' ');
+      if (currentClean !== newClean) {
+        headingEl.textContent = aboutTeaser.heading;
+        if (typeof window.reinitScrollTextAnim === 'function') {
+          window.reinitScrollTextAnim(headingEl);
+        }
+      }
+    }
 
     if (Array.isArray(aboutTeaser.paragraphs) && aboutTeaser.paragraphs.length) {
       const contentWrap = document.querySelector('.about-three-content');
@@ -198,7 +207,7 @@
           <ul class="d-flex tw-gap-205 flex-wrap">
             ${s.bullets.map(b => `
               <li>
-                <span class="text-uppercase text-white tw-text-sm fw-medium position-relative z-1 hover-bg-main-two-600 hover-border-main-two-600 hover-text-heading tw-transition-3 cursor-default">${esc(b)}</span>
+                <span class="service-tag text-uppercase fw-medium position-relative z-1 cursor-default">${esc(b)}</span>
               </li>
             `).join('')}
           </ul>
@@ -216,7 +225,7 @@
               </div>
               <div>
                 <h2 class="service-three-title tw-text-10 text-white tw-mb-3">
-                  <a href="${link}">${esc(s.title)}</a>
+                  ${esc(s.title)}
                 </h2>
                 <p class="text-neutral-400 tw-text-base tw-mb-4">
                   ${esc(s.description)}
@@ -313,16 +322,43 @@
     }).join('');
   }
 
-  // 8. Process Steps Flow
+  // 8. Process Steps Flow (two26 interactive curved flow)
   function syncProcess(steps) {
-    if (!Array.isArray(steps)) return;
+    if (!Array.isArray(steps) || !steps.length) return;
+    const sorted = [...steps].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+    // Update new interactive flow if present
+    const hasTwo26 = document.querySelector('.two26-steps-desktop') || document.querySelector('.two26-steps-mobile');
+    if (hasTwo26) {
+      sorted.forEach((st, idx) => {
+        const stepIndex = idx + 1;
+        const deskNode = document.querySelector(`.two26-step-${stepIndex}`);
+        if (deskNode) {
+          const titleEl = deskNode.querySelector('.two26-step-title');
+          const descEl = deskNode.querySelector('.two26-pill-desc');
+          const numEl = deskNode.querySelector('.two26-step-num');
+          if (titleEl) titleEl.textContent = st.title;
+          if (descEl) descEl.textContent = st.desc || st.description || '';
+          if (numEl) numEl.textContent = st.num || st.stepNumber || String(stepIndex).padStart(2, '0');
+        }
+        const mobNode = document.querySelector(`.two26-mobile-step-${stepIndex}`);
+        if (mobNode) {
+          const titleEl = mobNode.querySelector('.two26-step-title');
+          const descEl = mobNode.querySelector('.two26-pill-desc');
+          const numEl = mobNode.querySelector('.two26-step-num');
+          if (titleEl) titleEl.textContent = st.title;
+          if (descEl) descEl.textContent = st.desc || st.description || '';
+          if (numEl) numEl.textContent = st.num || st.stepNumber || String(stepIndex).padStart(2, '0');
+        }
+      });
+      return;
+    }
+
+    // Fallback for classic columns
     const leftCol = document.querySelector('.process-column-left');
     const rightCol = document.querySelector('.process-column-right');
     const mobileFlow = document.querySelector('.process-mobile-flow');
     if (!leftCol && !rightCol && !mobileFlow) return;
-
-    const sorted = [...steps].sort((a, b) => (a.order || 0) - (b.order || 0));
-    if (!sorted.length) return;
 
     if (leftCol && rightCol) {
       const leftSteps = sorted.filter((_, idx) => idx % 2 === 0);
@@ -451,20 +487,31 @@
       statsTextEl.textContent = `${workPage.statsPillCount} ${workPage.statsPillLabel.toUpperCase()}`;
     }
 
-    const heroCountEl = document.getElementById('heroProjectCount');
-    if (heroCountEl && Array.isArray(projects)) {
-      const publishedCount = projects.filter(p => p.status === 'published').length;
-      heroCountEl.textContent = `(${publishedCount})`;
-    }
-
-    // Dynamic update for Trusted Partners Strip
+    // Dynamic update for Trusted Partners Strip (Infinite Marquee LTR - Gapless)
     const partnersRow = document.getElementById('trustedPartnersRow');
     if (partnersRow && Array.isArray(workPage.trustedPartners) && workPage.trustedPartners.length) {
-      partnersRow.innerHTML = workPage.trustedPartners.map(p => `
+      let list = [...workPage.trustedPartners];
+      if (list.length > 0) {
+        while (list.length < 18) {
+          list = list.concat(workPage.trustedPartners);
+        }
+      }
+      const itemsHtml = list.map(p => `
         <div class="work-trusted-item" title="${esc(p.name)}">
           <img src="${esc(p.src)}" alt="${esc(p.alt || p.name)}" width="140" height="36" loading="lazy" />
         </div>
       `).join('');
+
+      partnersRow.innerHTML = `
+        <div class="work-trusted-marquee-track">
+          <div class="work-trusted-marquee-group">
+            ${itemsHtml}
+          </div>
+          <div class="work-trusted-marquee-group" aria-hidden="true">
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
     }
 
     // Refresh dynamic Work Page Grid & Slideshow if on /work
@@ -487,14 +534,22 @@
   function syncHeader(header) {
     if (!header) return;
 
-    // Header Logo
+    // Header Logo (Desktop Nav)
     if (header.logo) {
-      document.querySelectorAll('.header-logo img, .twoffcanvas__logo img').forEach(img => {
+      document.querySelectorAll('.header-logo img').forEach(img => {
         img.src = header.logo;
         if (header.logoAlt) img.alt = header.logoAlt;
         if (header.logoMaxWidth) img.style.maxWidth = header.logoMaxWidth;
       });
     }
+
+    // Offcanvas / Hamburger Menu Logo (White logo for dark drawer)
+    const offLogo = header.offcanvasLogo || '/assets/images/thumbs/final-logo-footer.png';
+    document.querySelectorAll('.twoffcanvas__logo img').forEach(img => {
+      img.src = offLogo;
+      if (header.logoAlt) img.alt = header.logoAlt;
+      if (header.logoMaxWidth) img.style.maxWidth = header.logoMaxWidth;
+    });
 
     // Header Menu Items
     if (Array.isArray(header.menuItems)) {

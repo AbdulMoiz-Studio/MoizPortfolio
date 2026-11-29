@@ -2,7 +2,7 @@
   "admin": {
     "username": "abdulmoiz",
     "isDefaultCredentials": true,
-    "lastLogin": "2026-11-26T08:11:55.657Z",
+    "lastLogin": "2026-11-29T11:13:52.432Z",
     "failedAttempts": 0,
     "lockoutUntil": null,
     "passwordHash": "$2b$12$YGi2.4BC5OIMoqmN0Hp/KeiyJ.UupLqtaDQr4pZOuJegAimg2QGqW"
@@ -186,24 +186,36 @@
       },
       {
         "id": "partner-3",
-        "name": "Pulse Labs",
-        "src": "/assets/images/industries/placeholder-3.svg",
+        "name": "Mike Nellis",
+        "src": "/uploads/mike-1795950885315.webp",
         "alt": "Pulse Labs - Trusted Client Logo",
         "order": 3
       },
       {
         "id": "partner-4",
-        "name": "Venture Co",
-        "src": "/assets/images/industries/placeholder-4.svg",
+        "name": "Denver Pet Sitting",
+        "src": "/uploads/denver-1795951072300.webp",
         "alt": "Venture Co - Trusted Client Logo",
         "order": 4
       },
       {
         "id": "partner-5",
-        "name": "Horizon AI",
-        "src": "/assets/images/industries/placeholder-5.svg",
+        "name": "Match My Venue",
+        "src": "/uploads/matchmyvenue-1795951101651.webp",
         "alt": "Horizon AI - Trusted Client Logo",
         "order": 5
+      },
+      {
+        "id": "partner-1795951141846",
+        "name": "Retrofit",
+        "src": "/uploads/retrofit-1795951229823.webp",
+        "alt": "Client Logo"
+      },
+      {
+        "id": "partner-1795951659720",
+        "name": "New Client Partner",
+        "src": "/uploads/eljolie-1795951666735.webp",
+        "alt": "Client Logo"
       }
     ]
   },
@@ -734,7 +746,7 @@
     },
     {
       "id": "t-1792584913658",
-      "quote": "Great work. Highl recomended",
+      "quote": "Great work. Highly recommended",
       "author": "Mark",
       "role": "Business Owner",
       "visible": true
@@ -1116,7 +1128,8 @@
       "text": "LET'S WORK TOGETHER",
       "link": "#contact",
       "visible": true
-    }
+    },
+    "offcanvasLogo": "/assets/images/thumbs/final-logo-footer.png"
   },
   "footer": {
     "tagline": "HAVE A WEBSITE PROJECT IN MIND?",
